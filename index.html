@@ -1,0 +1,1910 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TCF Canada – Maîtrise Totale A1 → C1</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0D0F14;
+  --surface: #151820;
+  --surface2: #1C2030;
+  --border: #252A3A;
+  --red: #E8464A;
+  --red-dim: rgba(232,70,74,0.15);
+  --gold: #F0B429;
+  --gold-dim: rgba(240,180,41,0.12);
+  --blue: #4A9EFF;
+  --blue-dim: rgba(74,158,255,0.12);
+  --green: #3DD68C;
+  --green-dim: rgba(61,214,140,0.12);
+  --purple: #B97FFF;
+  --purple-dim: rgba(185,127,255,0.12);
+  --text: #E8EAF0;
+  --text-mid: #8891A8;
+  --text-dim: #4A5268;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Sora', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* ── ANIMATED BG ── */
+body::before {
+  content:'';
+  position:fixed;
+  inset:0;
+  background: 
+    radial-gradient(ellipse 60% 40% at 20% 10%, rgba(232,70,74,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 80% 90%, rgba(74,158,255,0.05) 0%, transparent 60%);
+  pointer-events:none;
+  z-index:0;
+}
+
+/* ── HEADER ── */
+header {
+  position:relative;
+  z-index:10;
+  padding:2.5rem 1.5rem 2rem;
+  border-bottom:1px solid var(--border);
+  background: rgba(21,24,32,0.95);
+  backdrop-filter:blur(20px);
+}
+.header-inner { max-width:1100px; margin:0 auto; }
+.header-top {
+  display:flex; justify-content:space-between; align-items:flex-start;
+  flex-wrap:wrap; gap:1rem; margin-bottom:1.5rem;
+}
+.header-brand { display:flex; align-items:center; gap:1rem; }
+.header-flag {
+  width:52px; height:52px; border-radius:8px;
+  background:linear-gradient(135deg,#C0392B,#E8464A);
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.6rem; box-shadow:0 4px 20px rgba(232,70,74,0.3);
+}
+.header-title h1 {
+  font-family:'Sora',sans-serif;
+  font-size:clamp(1.4rem,3vw,2rem);
+  font-weight:800;
+  letter-spacing:-0.5px;
+  line-height:1.1;
+}
+.header-title h1 span { color:var(--red); }
+.header-title p { font-size:0.78rem; color:var(--text-mid); margin-top:0.2rem; letter-spacing:1px; text-transform:uppercase; }
+.level-track {
+  display:flex; gap:0.4rem; align-items:center; flex-wrap:wrap;
+}
+.level-dot {
+  padding:0.25rem 0.6rem; border-radius:20px;
+  font-size:0.7rem; font-weight:700; letter-spacing:0.5px;
+  border:1px solid var(--border);
+  color:var(--text-dim);
+}
+.level-dot.a1 { border-color:#4A5268; color:#6B7A99; }
+.level-dot.a2 { border-color:#4A5268; color:#6B7A99; }
+.level-dot.b1 { border-color:rgba(240,180,41,0.3); color:var(--gold); background:var(--gold-dim); }
+.level-dot.b2 { border-color:rgba(74,158,255,0.4); color:var(--blue); background:var(--blue-dim); }
+.level-dot.c1 { border-color:rgba(61,214,140,0.4); color:var(--green); background:var(--green-dim); }
+.level-dot.active { transform:scale(1.1); }
+.level-arrow { color:var(--text-dim); font-size:0.75rem; }
+
+.deadline-banner {
+  background: linear-gradient(90deg, rgba(232,70,74,0.15), rgba(232,70,74,0.05));
+  border:1px solid rgba(232,70,74,0.25);
+  border-radius:8px; padding:0.75rem 1.25rem;
+  display:flex; align-items:center; gap:1rem; flex-wrap:wrap;
+}
+.deadline-banner .countdown-label { font-size:0.75rem; text-transform:uppercase; letter-spacing:1px; color:var(--red); font-weight:600; }
+.deadline-banner .countdown-sub { font-size:0.82rem; color:var(--text-mid); }
+
+/* ── MAIN NAV ── */
+nav {
+  position:sticky; top:0; z-index:50;
+  background:rgba(13,15,20,0.98);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  overflow-x:auto; scrollbar-width:none;
+}
+nav::-webkit-scrollbar { display:none; }
+.nav-inner { display:flex; max-width:1100px; margin:0 auto; padding:0 1rem; }
+nav button {
+  background:none; border:none; color:var(--text-dim);
+  padding:1rem 1.1rem; font-family:'Sora',sans-serif; font-size:0.75rem;
+  font-weight:600; letter-spacing:0.5px; text-transform:uppercase;
+  cursor:pointer; white-space:nowrap; border-bottom:2px solid transparent;
+  transition:all 0.2s; flex-shrink:0;
+}
+nav button:hover { color:var(--text); }
+nav button.active { color:var(--red); border-bottom-color:var(--red); }
+
+/* ── LAYOUT ── */
+main { max-width:1100px; margin:0 auto; padding:2rem 1.5rem 6rem; position:relative; z-index:1; }
+.panel { display:none; }
+.panel.active { display:block; animation:fadeIn 0.3s ease; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── GRID LAYOUTS ── */
+.grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
+.grid-auto { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1rem; }
+@media(max-width:700px) { .grid-2,.grid-3 { grid-template-columns:1fr; } }
+
+/* ── CARDS ── */
+.card {
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:10px; padding:1.5rem; margin-bottom:1rem;
+}
+.card-sm {
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:8px; padding:1rem 1.25rem;
+}
+.card-accent-red { border-left:3px solid var(--red); }
+.card-accent-blue { border-left:3px solid var(--blue); }
+.card-accent-gold { border-left:3px solid var(--gold); }
+.card-accent-green { border-left:3px solid var(--green); }
+.card-accent-purple { border-left:3px solid var(--purple); }
+
+/* ── SECTION HEADER ── */
+.sec-hd {
+  display:flex; align-items:center; gap:1rem;
+  margin-bottom:1.75rem; padding-bottom:1.25rem;
+  border-bottom:1px solid var(--border);
+}
+.sec-icon {
+  width:44px; height:44px; border-radius:10px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center; font-size:1.4rem;
+}
+.sec-icon.red { background:var(--red-dim); }
+.sec-icon.blue { background:var(--blue-dim); }
+.sec-icon.gold { background:var(--gold-dim); }
+.sec-icon.green { background:var(--green-dim); }
+.sec-icon.purple { background:var(--purple-dim); }
+.sec-title { font-size:1.5rem; font-weight:800; letter-spacing:-0.3px; }
+.sec-sub { font-size:0.8rem; color:var(--text-mid); margin-top:0.15rem; }
+
+/* ── LABELS ── */
+.label {
+  font-size:0.68rem; font-weight:700; letter-spacing:1.5px;
+  text-transform:uppercase; margin-bottom:0.5rem;
+}
+.label.red { color:var(--red); }
+.label.blue { color:var(--blue); }
+.label.gold { color:var(--gold); }
+.label.green { color:var(--green); }
+.label.purple { color:var(--purple); }
+.label.mid { color:var(--text-mid); }
+
+/* ── LEVEL BADGES ── */
+.badge {
+  display:inline-flex; align-items:center;
+  padding:0.15rem 0.55rem; border-radius:20px;
+  font-size:0.68rem; font-weight:700; letter-spacing:0.5px;
+}
+.badge.a1 { background:rgba(100,100,100,0.2); color:#888; }
+.badge.a2 { background:rgba(150,150,150,0.2); color:#aaa; }
+.badge.b1 { background:var(--gold-dim); color:var(--gold); }
+.badge.b2 { background:var(--blue-dim); color:var(--blue); }
+.badge.c1 { background:var(--green-dim); color:var(--green); }
+.badge.c2 { background:var(--purple-dim); color:var(--purple); }
+
+/* ── BUTTONS ── */
+.btn {
+  padding:0.6rem 1.2rem; border:none; border-radius:6px;
+  font-family:'Sora',sans-serif; font-size:0.78rem; font-weight:700;
+  cursor:pointer; letter-spacing:0.5px; text-transform:uppercase;
+  transition:all 0.15s; text-decoration:none; display:inline-flex;
+  align-items:center; gap:0.4rem;
+}
+.btn-red { background:var(--red); color:white; }
+.btn-red:hover { background:#c73538; }
+.btn-ghost { background:var(--surface2); color:var(--text); border:1px solid var(--border); }
+.btn-ghost:hover { border-color:var(--text-mid); }
+.btn-gold { background:var(--gold); color:#0D0F14; }
+.btn-blue { background:var(--blue); color:white; }
+.btn-green { background:var(--green); color:#0D0F14; }
+.btn-link {
+  background:none; border:none; color:var(--blue);
+  font-family:'Sora',sans-serif; font-size:0.82rem;
+  cursor:pointer; text-decoration:underline; padding:0;
+  display:inline-flex; align-items:center; gap:0.3rem;
+}
+
+/* ── SUB TABS ── */
+.sub-tabs { display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:1.5rem; }
+.sub-tab {
+  padding:0.45rem 1rem; border:1px solid var(--border); border-radius:6px;
+  background:var(--surface); font-family:'Sora',sans-serif; font-size:0.75rem;
+  font-weight:600; cursor:pointer; text-transform:uppercase; letter-spacing:0.5px;
+  color:var(--text-mid); transition:all 0.15s;
+}
+.sub-tab:hover { color:var(--text); border-color:var(--text-dim); }
+.sub-tab.active { background:var(--red-dim); color:var(--red); border-color:rgba(232,70,74,0.4); }
+.sub-panel { display:none; }
+.sub-panel.active { display:block; }
+
+/* ── CONJUGATION TABLE ── */
+.conj-table {
+  width:100%; border-collapse:collapse; font-size:0.88rem;
+  margin-top:0.75rem;
+}
+.conj-table th {
+  background:var(--surface2); color:var(--text-mid);
+  padding:0.65rem 1rem; text-align:left; font-weight:600;
+  font-size:0.72rem; letter-spacing:1px; text-transform:uppercase;
+  border-bottom:1px solid var(--border);
+}
+.conj-table td {
+  padding:0.7rem 1rem; border-bottom:1px solid var(--border);
+  line-height:1.4;
+}
+.conj-table tr:last-child td { border-bottom:none; }
+.conj-table tr:hover td { background:rgba(255,255,255,0.02); }
+.conj-table .pronoun { color:var(--text-mid); font-size:0.82rem; width:100px; }
+.conj-table .form { color:var(--text); font-weight:600; }
+.conj-table .form.highlight { color:var(--gold); }
+.conj-table .translation { color:var(--text-dim); font-size:0.82rem; }
+.conj-table .audio-hint {
+  display:inline-flex; align-items:center; gap:0.3rem;
+  color:var(--blue); font-size:0.72rem; cursor:pointer;
+}
+
+/* ── VERB SELECTOR ── */
+.verb-tabs { display:flex; gap:0.4rem; flex-wrap:wrap; margin-bottom:1.25rem; }
+.verb-tab {
+  padding:0.4rem 0.85rem; background:var(--surface2); border:1px solid var(--border);
+  border-radius:6px; font-size:0.8rem; font-weight:600; cursor:pointer;
+  color:var(--text-mid); transition:all 0.15s; font-family:'Sora',sans-serif;
+}
+.verb-tab:hover { color:var(--text); }
+.verb-tab.active { background:rgba(240,180,41,0.15); color:var(--gold); border-color:rgba(240,180,41,0.4); }
+
+/* ── TENSE EXPLANATION BOX ── */
+.tense-box {
+  background:var(--surface2); border:1px solid var(--border);
+  border-radius:8px; padding:1.25rem; margin-bottom:1rem;
+}
+.tense-when {
+  background:var(--blue-dim); border:1px solid rgba(74,158,255,0.2);
+  border-radius:6px; padding:0.75rem 1rem; margin-top:0.75rem;
+  font-size:0.88rem;
+}
+.tense-when strong { color:var(--blue); }
+
+.compare-row {
+  display:grid; grid-template-columns:auto 1fr; gap:0;
+  border:1px solid var(--border); border-radius:8px; overflow:hidden;
+  margin-bottom:0.75rem;
+}
+.compare-level {
+  padding:0.8rem 1rem; font-size:0.7rem; font-weight:700;
+  text-transform:uppercase; letter-spacing:0.5px; writing-mode:horizontal-tb;
+  display:flex; align-items:center; min-width:48px;
+  justify-content:center; text-align:center;
+}
+.compare-level.a1-col { background:rgba(100,100,100,0.2); color:#888; }
+.compare-level.b2-col { background:var(--blue-dim); color:var(--blue); }
+.compare-level.c1-col { background:var(--green-dim); color:var(--green); }
+.compare-text { padding:0.8rem 1.1rem; font-size:0.9rem; line-height:1.6; border-left:1px solid var(--border); }
+
+/* ── RESOURCE LINKS ── */
+.resource-card {
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:10px; padding:1.25rem; display:flex;
+  gap:1rem; align-items:flex-start; transition:all 0.2s;
+  text-decoration:none; color:var(--text);
+}
+.resource-card:hover { border-color:var(--text-dim); background:var(--surface2); transform:translateY(-1px); }
+.resource-icon {
+  width:42px; height:42px; border-radius:8px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center; font-size:1.3rem;
+}
+.resource-title { font-weight:700; font-size:0.92rem; margin-bottom:0.2rem; }
+.resource-desc { font-size:0.8rem; color:var(--text-mid); line-height:1.5; }
+.resource-tag {
+  display:inline-block; padding:0.1rem 0.5rem; border-radius:20px;
+  font-size:0.65rem; font-weight:700; margin-top:0.4rem; letter-spacing:0.5px;
+}
+
+/* ── PHOTO EXERCISES ── */
+.photo-exercise {
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:10px; overflow:hidden; margin-bottom:1rem;
+}
+.photo-top {
+  background:var(--surface2); padding:1.5rem;
+  display:flex; align-items:center; gap:1rem;
+  font-size:4rem; line-height:1;
+}
+.photo-body { padding:1.25rem; }
+.vocab-chips { display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:0.75rem; }
+.vocab-chip {
+  background:var(--surface2); border:1px solid var(--border);
+  border-radius:6px; padding:0.35rem 0.7rem; font-size:0.82rem;
+}
+.vocab-chip strong { color:var(--gold); }
+.vocab-chip span { color:var(--text-mid); font-size:0.75rem; }
+
+/* ── QUIZ ── */
+.quiz-box {
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:10px; padding:1.5rem; margin-bottom:1rem;
+}
+.q-meta { display:flex; justify-content:space-between; margin-bottom:1rem; }
+.q-num { font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--text-dim); }
+.opts { display:grid; gap:0.5rem; }
+.opt {
+  padding:0.75rem 1.1rem; background:var(--surface2);
+  border:1.5px solid var(--border); border-radius:7px;
+  cursor:pointer; font-family:'Sora',sans-serif; font-size:0.88rem;
+  color:var(--text); text-align:left; transition:all 0.15s;
+  display:flex; align-items:center; gap:0.75rem;
+}
+.opt:hover { border-color:var(--text-dim); }
+.opt.correct { background:var(--green-dim); border-color:var(--green); color:var(--green); }
+.opt.wrong { background:var(--red-dim); border-color:var(--red); color:var(--red); }
+.opt.revealed { background:var(--green-dim); border-color:var(--green); color:var(--green); }
+.opt-letter {
+  width:24px; height:24px; border-radius:50%; flex-shrink:0;
+  border:1.5px solid currentColor; display:flex; align-items:center;
+  justify-content:center; font-size:0.7rem; font-weight:700; opacity:0.6;
+}
+.explain {
+  background:var(--blue-dim); border:1px solid rgba(74,158,255,0.2);
+  border-radius:7px; padding:1rem 1.25rem; margin-top:1rem; display:none;
+}
+.explain.show { display:block; }
+.explain strong { color:var(--blue); font-size:0.72rem; text-transform:uppercase; letter-spacing:1px; display:block; margin-bottom:0.35rem; }
+.explain p { font-size:0.88rem; }
+.explain .en { color:var(--text-mid); font-size:0.82rem; font-style:italic; margin-top:0.25rem; }
+
+/* ── TIMER ── */
+.timer {
+  font-family:'JetBrains Mono',monospace; font-size:3rem; font-weight:600;
+  text-align:center; padding:1.5rem; background:var(--surface2);
+  border:1px solid var(--border); border-radius:10px; letter-spacing:6px;
+  color:var(--text); margin-bottom:1rem;
+}
+.timer.warn { color:var(--gold); }
+.timer.danger { color:var(--red); animation:blink 1s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.5} }
+
+/* ── PROGRESS ── */
+.progress-wrap { margin-bottom:0.25rem; }
+.progress-label { display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-mid); margin-bottom:0.4rem; }
+.progress-bar { height:5px; background:var(--border); border-radius:3px; overflow:hidden; }
+.progress-fill { height:100%; background:var(--red); border-radius:3px; transition:width 0.5s; }
+
+/* ── PRONUNCIATION BOX ── */
+.pronun-box {
+  background:var(--surface2); border:1px solid var(--border);
+  border-radius:8px; padding:1rem 1.25rem; margin-bottom:0.75rem;
+  display:flex; align-items:center; gap:1rem;
+}
+.pronun-ipa {
+  font-family:'JetBrains Mono',monospace; font-size:1.15rem;
+  color:var(--gold); min-width:100px;
+}
+.pronun-word { font-size:1rem; font-weight:700; }
+.pronun-desc { font-size:0.82rem; color:var(--text-mid); margin-top:0.15rem; }
+
+/* ── CHECKLIST ── */
+.checklist { list-style:none; }
+.checklist li {
+  display:flex; align-items:flex-start; gap:0.75rem;
+  padding:0.6rem 0; border-bottom:1px solid var(--border); font-size:0.9rem;
+}
+.checklist li:last-child { border:none; }
+.ck {
+  width:20px; height:20px; border:2px solid var(--border);
+  border-radius:4px; flex-shrink:0; margin-top:2px; cursor:pointer;
+  transition:all 0.15s; display:flex; align-items:center; justify-content:center;
+  font-size:0.72rem; color:transparent;
+}
+.ck.on { background:var(--green); border-color:var(--green); color:#0D0F14; }
+
+/* ── WEEK PLAN ── */
+.week-row {
+  display:grid; grid-template-columns:80px 1fr;
+  border:1px solid var(--border); border-radius:8px;
+  overflow:hidden; margin-bottom:0.6rem;
+}
+.week-num {
+  background:var(--surface2); display:flex; flex-direction:column;
+  align-items:center; justify-content:center; padding:1rem;
+  font-size:0.68rem; font-weight:700; text-transform:uppercase;
+  letter-spacing:1px; color:var(--text-dim); gap:0.2rem;
+}
+.week-num span { font-family:'JetBrains Mono',monospace; font-size:1.5rem; color:var(--red); font-weight:700; }
+.week-content { padding:1rem 1.25rem; }
+.week-content strong { font-size:0.9rem; display:block; margin-bottom:0.3rem; }
+.week-content p { font-size:0.83rem; color:var(--text-mid); line-height:1.6; }
+
+/* ── CONNECTOR GRID ── */
+.conn-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:0.5rem; margin-top:0.75rem; }
+.conn-item {
+  background:var(--surface2); border:1px solid var(--border);
+  border-radius:7px; padding:0.75rem 1rem;
+}
+.conn-item .fr { font-weight:700; font-size:0.92rem; margin-bottom:0.2rem; }
+.conn-item .en { font-size:0.78rem; color:var(--text-mid); }
+.conn-item .use { font-size:0.72rem; color:var(--gold); margin-top:0.2rem; font-style:italic; }
+
+/* ── BOOK CARD ── */
+.book-card {
+  background:var(--surface); border:1px solid var(--border); border-radius:10px;
+  display:flex; gap:1rem; padding:1.25rem; align-items:flex-start;
+}
+.book-cover {
+  width:60px; height:80px; border-radius:5px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.8rem; font-weight:800; color:white; font-family:'Crimson Pro',serif;
+}
+
+/* ── MISC ── */
+textarea {
+  width:100%; min-height:120px; padding:1rem;
+  font-family:'Sora',sans-serif; font-size:0.88rem; line-height:1.65;
+  background:var(--surface2); border:1px solid var(--border); border-radius:7px;
+  color:var(--text); resize:vertical; margin-bottom:0.75rem;
+}
+textarea:focus { outline:none; border-color:var(--blue); }
+textarea::placeholder { color:var(--text-dim); }
+
+code {
+  font-family:'JetBrains Mono',monospace;
+  background:var(--surface2); padding:0.1rem 0.4rem;
+  border-radius:4px; font-size:0.85em; color:var(--gold);
+}
+
+.divider { border:none; border-top:1px solid var(--border); margin:1.5rem 0; }
+
+.tip {
+  background:var(--gold-dim); border:1px solid rgba(240,180,41,0.2);
+  border-radius:8px; padding:0.9rem 1.1rem; margin-bottom:1rem;
+  font-size:0.88rem; line-height:1.6;
+}
+.tip strong { color:var(--gold); }
+
+.alert {
+  background:var(--red-dim); border:1px solid rgba(232,70,74,0.25);
+  border-radius:8px; padding:0.9rem 1.1rem; margin-bottom:1rem;
+  font-size:0.88rem;
+}
+.alert strong { color:var(--red); }
+
+.highlight { background:rgba(240,180,41,0.2); padding:0 3px; border-radius:3px; color:var(--gold); }
+.highlight-blue { background:rgba(74,158,255,0.15); padding:0 3px; border-radius:3px; color:var(--blue); }
+.highlight-green { background:rgba(61,214,140,0.15); padding:0 3px; border-radius:3px; color:var(--green); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="header-brand">
+        <div class="header-flag">🇨🇦</div>
+        <div class="header-title">
+          <h1>TCF Canada <span>Maîtrise Totale</span></h1>
+          <p>A1 → C1 · Préparation Intensive · Septembre 2025</p>
+        </div>
+      </div>
+      <div>
+        <div class="level-track">
+          <span class="level-dot a1">A1</span>
+          <span class="level-arrow">→</span>
+          <span class="level-dot a2">A2</span>
+          <span class="level-arrow">→</span>
+          <span class="level-dot b1">B1</span>
+          <span class="level-arrow">→</span>
+          <span class="level-dot b2 active">B2 ✓</span>
+          <span class="level-arrow">→</span>
+          <span class="level-dot c1">C1 ⭐</span>
+        </div>
+        <p style="font-size:0.72rem;color:var(--text-dim);margin-top:0.4rem;text-align:right;">Votre trajectoire en 4–6 mois</p>
+      </div>
+    </div>
+    <div class="deadline-banner">
+      <div>
+        <div class="countdown-label">🎯 Objectif : Examen TCF Canada</div>
+        <div class="countdown-sub">Septembre 2025 · CLB 7 minimum · Cible idéale : C1</div>
+      </div>
+      <div id="countdown-display" style="font-family:'JetBrains Mono',monospace;font-size:0.9rem;color:var(--red);font-weight:700;margin-left:auto;"></div>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <button class="active" onclick="showPanel('home')">🏠 Accueil</button>
+    <button onclick="showPanel('conjugaison')">📐 Conjugaison</button>
+    <button onclick="showPanel('grammaire')">📚 Grammaire</button>
+    <button onclick="showPanel('vocabulaire')">🧩 Vocabulaire</button>
+    <button onclick="showPanel('oral')">🗣️ Oral</button>
+    <button onclick="showPanel('ecrit')">✍️ Écrit</button>
+    <button onclick="showPanel('quiz')">🎯 Quiz</button>
+    <button onclick="showPanel('ressources')">🔗 Ressources</button>
+    <button onclick="showPanel('plan')">📅 Mon Plan</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ══════════════════ HOME ══════════════════ -->
+<div id="home" class="panel active">
+  <div class="sec-hd">
+    <div class="sec-icon red">🏠</div>
+    <div>
+      <div class="sec-title">Bienvenue dans votre salle de classe</div>
+      <div class="sec-sub">Tout ce dont vous avez besoin pour passer de A1 à C1 avant septembre</div>
+    </div>
+  </div>
+
+  <div class="tip">
+    <strong>👋 Comment utiliser ce guide (pour débutants A1) :</strong> Chaque section a du français <em>ET</em> de l'anglais entre parenthèses. Commencez par <strong>Conjugaison</strong>, puis <strong>Grammaire</strong>, puis <strong>Vocabulaire</strong>. Pratiquez l'oral chaque jour. Utilisez les liens dans <strong>Ressources</strong> pour écouter et prononcer.
+  </div>
+
+  <div class="grid-2" style="margin-bottom:1rem;">
+    <div class="card card-accent-red">
+      <div class="label red">Module 1</div>
+      <div style="font-size:1.1rem;font-weight:700;margin-bottom:0.4rem;">👂 Compréhension Orale</div>
+      <div style="font-size:0.83rem;color:var(--text-mid);">29 questions · 25 min · Écoutez une seule fois</div>
+      <div style="margin-top:0.75rem;"><span class="badge b2">B2</span> = 80%+ de bonnes réponses</div>
+    </div>
+    <div class="card card-accent-blue">
+      <div class="label blue">Module 2</div>
+      <div style="font-size:1.1rem;font-weight:700;margin-bottom:0.4rem;">📖 Compréhension Écrite</div>
+      <div style="font-size:0.83rem;color:var(--text-mid);">29 questions · 45 min · Lisez les questions d'abord</div>
+      <div style="margin-top:0.75rem;"><span class="badge b2">B2</span> = Comprendre des textes complexes</div>
+    </div>
+    <div class="card card-accent-gold">
+      <div class="label gold">Module 3</div>
+      <div style="font-size:1.1rem;font-weight:700;margin-bottom:0.4rem;">✍️ Expression Écrite</div>
+      <div style="font-size:0.83rem;color:var(--text-mid);">3 tâches · 60 min · Tâche 3 = 250 mots</div>
+      <div style="margin-top:0.75rem;"><span class="badge b2">B2</span> = Texte structuré + connecteurs</div>
+    </div>
+    <div class="card card-accent-green">
+      <div class="label green">Module 4</div>
+      <div style="font-size:1.1rem;font-weight:700;margin-bottom:0.4rem;">🗣️ Expression Orale</div>
+      <div style="font-size:0.83rem;color:var(--text-mid);">3 tâches · ~15 min · Présentation + Roleplay</div>
+      <div style="margin-top:0.75rem;"><span class="badge c1">C1</span> = Votre cible absolue</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label mid">La route vers C1 — ce que vous apprenez ici</div>
+    <div style="display:grid;gap:0.5rem;margin-top:0.75rem;">
+      <div style="display:flex;align-items:center;gap:0.75rem;padding:0.6rem 0;border-bottom:1px solid var(--border);">
+        <span style="font-size:1.1rem;">📐</span>
+        <div><strong>Conjugaison</strong> — présent, passé composé, imparfait, futur, conditionnel, subjonctif</div>
+        <span class="badge b2" style="margin-left:auto;flex-shrink:0;">B2+</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.75rem;padding:0.6rem 0;border-bottom:1px solid var(--border);">
+        <span style="font-size:1.1rem;">📚</span>
+        <div><strong>Grammaire</strong> — articles, prépositions, pronoms, accord, subjonctif</div>
+        <span class="badge b2" style="margin-left:auto;flex-shrink:0;">B2</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.75rem;padding:0.6rem 0;border-bottom:1px solid var(--border);">
+        <span style="font-size:1.1rem;">🧩</span>
+        <div><strong>Vocabulaire</strong> — thèmes TCF + connecteurs logiques + expressions C1</div>
+        <span class="badge c1" style="margin-left:auto;flex-shrink:0;">C1</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.75rem;padding:0.6rem 0;border-bottom:1px solid var(--border);">
+        <span style="font-size:1.1rem;">🗣️</span>
+        <div><strong>Oral</strong> — présentation, jeu de rôle, opinion structurée + timers</div>
+        <span class="badge c1" style="margin-left:auto;flex-shrink:0;">C1</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.75rem;padding:0.6rem 0;">
+        <span style="font-size:1.1rem;">🔗</span>
+        <div><strong>Ressources</strong> — livres officiels, sites, applis, prononciation, DeepL</div>
+        <span class="badge b1" style="margin-left:auto;flex-shrink:0;">Tous niveaux</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label gold">Checklist de départ</div>
+    <ul class="checklist" id="home-ck">
+      <li><div class="ck" onclick="toggleCk(this)"></div>J'ai lu la structure des 4 modules du TCF Canada</li>
+      <li><div class="ck" onclick="toggleCk(this)"></div>J'ai commencé la section Conjugaison</li>
+      <li><div class="ck" onclick="toggleCk(this)"></div>J'ai installé l'application Anki pour les flashcards</li>
+      <li><div class="ck" onclick="toggleCk(this)"></div>J'ai bookmarké TV5Monde pour écouter le français</li>
+      <li><div class="ck" onclick="toggleCk(this)"></div>Je pratique 30 min minimum chaque jour</li>
+      <li><div class="ck" onclick="toggleCk(this)"></div>J'ai trouvé un partenaire de conversation (ou je cherche sur iTalki)</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ══════════════════ CONJUGAISON ══════════════════ -->
+<div id="conjugaison" class="panel">
+  <div class="sec-hd">
+    <div class="sec-icon gold">📐</div>
+    <div>
+      <div class="sec-title">Conjugaison</div>
+      <div class="sec-sub">Les 6 temps essentiels · De A1 (présent) à C1 (subjonctif)</div>
+    </div>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Pour les débutants (A1) :</strong> Commencez par le <strong>Présent</strong> seulement. Apprenez 3 verbes par jour. Ensuite passez au <strong>Passé composé</strong>. Ne passez au suivant qu'une fois le précédent maîtrisé.
+  </div>
+
+  <div class="sub-tabs">
+    <div class="sub-tab active" onclick="switchSub('conj','conj-present',this)">1. Présent <span class="badge a1">A1</span></div>
+    <div class="sub-tab" onclick="switchSub('conj','conj-pc',this)">2. Passé composé <span class="badge a2">A2</span></div>
+    <div class="sub-tab" onclick="switchSub('conj','conj-imparfait',this)">3. Imparfait <span class="badge b1">B1</span></div>
+    <div class="sub-tab" onclick="switchSub('conj','conj-futur',this)">4. Futur simple <span class="badge b1">B1</span></div>
+    <div class="sub-tab" onclick="switchSub('conj','conj-conditionnel',this)">5. Conditionnel <span class="badge b2">B2</span></div>
+    <div class="sub-tab" onclick="switchSub('conj','conj-subjonctif',this)">6. Subjonctif <span class="badge c1">C1</span></div>
+  </div>
+
+  <!-- PRÉSENT -->
+  <div id="conj-present" class="sub-panel active" data-group="conj">
+    <div class="tense-box">
+      <div class="label gold">🟡 Présent de l'indicatif</div>
+      <p style="font-size:0.9rem;margin-bottom:0.5rem;">Le temps le plus important. Utilisez-le pour parler de <strong>maintenant</strong> et des <strong>habitudes</strong>.</p>
+      <div class="tense-when">
+        <strong>Quand l'utiliser ? (When to use it?)</strong><br>
+        ✅ Actions en ce moment : <em>Je <span class="highlight">mange</span>.</em> (I am eating.)<br>
+        ✅ Habitudes : <em>Je <span class="highlight">travaille</span> tous les jours.</em> (I work every day.)<br>
+        ✅ Vérités générales : <em>Le français <span class="highlight">est</span> beau.</em> (French is beautiful.)
+      </div>
+    </div>
+
+    <div class="verb-tabs" id="present-verb-tabs">
+      <div class="verb-tab active" onclick="showVerb('present','etre',this)">être (to be)</div>
+      <div class="verb-tab" onclick="showVerb('present','avoir',this)">avoir (to have)</div>
+      <div class="verb-tab" onclick="showVerb('present','aller',this)">aller (to go)</div>
+      <div class="verb-tab" onclick="showVerb('present','faire',this)">faire (to do/make)</div>
+      <div class="verb-tab" onclick="showVerb('present','vouloir',this)">vouloir (to want)</div>
+      <div class="verb-tab" onclick="showVerb('present','pouvoir',this)">pouvoir (can)</div>
+      <div class="verb-tab" onclick="showVerb('present','parler',this)">parler (-ER regular)</div>
+      <div class="verb-tab" onclick="showVerb('present','finir',this)">finir (-IR regular)</div>
+    </div>
+
+    <div id="present-table"></div>
+
+    <div class="card" style="margin-top:1rem;">
+      <div class="label mid">📣 Prononciation — Points clés</div>
+      <div class="pronun-box">
+        <div class="pronun-ipa">[ʒə swi]</div>
+        <div><div class="pronun-word">Je suis</div><div class="pronun-desc">I am · Le "je" se prononce "juh" · Jamais "jay"</div></div>
+      </div>
+      <div class="pronun-box">
+        <div class="pronun-ipa">[il ɛ]</div>
+        <div><div class="pronun-word">Il est</div><div class="pronun-desc">He is · Le "t" final ne se prononce pas</div></div>
+      </div>
+      <div class="pronun-box">
+        <div class="pronun-ipa">[nu z‿ɑ̃n]</div>
+        <div><div class="pronun-word">Nous avons</div><div class="pronun-desc">We have · Liaison obligatoire "nous_avons"</div></div>
+      </div>
+      <div class="tip" style="margin-top:0.75rem;margin-bottom:0;">
+        <strong>🔊 Écouter la prononciation :</strong> Allez sur 
+        <a href="https://www.wordreference.com" target="_blank" style="color:var(--blue);">wordreference.com</a> 
+        ou <a href="https://forvo.com" target="_blank" style="color:var(--blue);">forvo.com</a> 
+        et tapez n'importe quel verbe pour entendre un locuteur natif.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="label red">❌ Erreurs fréquentes (Common Mistakes)</div>
+      <div style="display:grid;gap:0.6rem;margin-top:0.5rem;">
+        <div class="compare-row">
+          <div class="compare-level a1-col">❌</div>
+          <div class="compare-text" style="color:var(--text-dim);">Je suis <em>tired</em>. / Je suis <em>have</em> faim.</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-level c1-col">✅</div>
+          <div class="compare-text">Je suis <span class="highlight">fatigué(e)</span>. / J'<span class="highlight">ai</span> faim. <span style="color:var(--text-dim);font-size:0.82rem;">(I'm hungry = I HAVE hunger in French)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASSÉ COMPOSÉ -->
+  <div id="conj-pc" class="sub-panel" data-group="conj">
+    <div class="tense-box">
+      <div class="label blue">🔵 Passé Composé</div>
+      <p style="font-size:0.9rem;margin-bottom:0.5rem;">Pour les actions <strong>terminées</strong> dans le passé. Formule : <code>avoir/être + participe passé</code></p>
+      <div class="tense-when">
+        <strong>Quand l'utiliser ? (When to use it?)</strong><br>
+        ✅ Action finie : <em>J'<span class="highlight">ai mangé</span> hier.</em> (I ate yesterday.)<br>
+        ✅ Événement précis : <em>Il <span class="highlight">est arrivé</span> à 8h.</em> (He arrived at 8.)<br>
+        ✅ À l'examen TCF : <em>J'<span class="highlight">ai obtenu</span> mon diplôme en 2020.</em><br>
+        ⚠️ <strong>AVOIR vs ÊTRE :</strong> Les verbes de mouvement utilisent ÊTRE (aller, venir, partir, arriver, naître, mourir...)
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="label gold">Formule (Formula)</div>
+      <div style="text-align:center;padding:1rem;background:var(--surface2);border-radius:8px;margin:0.5rem 0 1rem;">
+        <span style="font-size:1.2rem;font-weight:700;">sujet + <span style="color:var(--red);">avoir</span>/<span style="color:var(--blue);">être</span> (présent) + <span style="color:var(--gold);">participe passé</span></span>
+      </div>
+      <table class="conj-table">
+        <thead><tr><th>Pronom</th><th>Avec AVOIR (manger)</th><th>Avec ÊTRE (aller)</th><th>English</th></tr></thead>
+        <tbody>
+          <tr><td class="pronoun">je</td><td class="form highlight">j'ai mangé</td><td class="form" style="color:var(--blue);">je suis allé(e)</td><td class="translation">I ate / I went</td></tr>
+          <tr><td class="pronoun">tu</td><td class="form highlight">tu as mangé</td><td class="form" style="color:var(--blue);">tu es allé(e)</td><td class="translation">you ate / you went</td></tr>
+          <tr><td class="pronoun">il/elle</td><td class="form highlight">il a mangé</td><td class="form" style="color:var(--blue);">il est allé / elle est allée</td><td class="translation">he/she ate / went</td></tr>
+          <tr><td class="pronoun">nous</td><td class="form highlight">nous avons mangé</td><td class="form" style="color:var(--blue);">nous sommes allé(e)s</td><td class="translation">we ate / went</td></tr>
+          <tr><td class="pronoun">vous</td><td class="form highlight">vous avez mangé</td><td class="form" style="color:var(--blue);">vous êtes allé(e)(s)</td><td class="translation">you ate / went</td></tr>
+          <tr><td class="pronoun">ils/elles</td><td class="form highlight">ils ont mangé</td><td class="form" style="color:var(--blue);">ils sont allés / elles sont allées</td><td class="translation">they ate / went</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="label red">Participes passés irréguliers — à mémoriser</div>
+      <div class="grid-2" style="margin-top:0.75rem;gap:0.5rem;">
+        <div class="card-sm"><code>être</code> → <strong style="color:var(--gold);">été</strong> <span style="color:var(--text-dim);">(been)</span></div>
+        <div class="card-sm"><code>avoir</code> → <strong style="color:var(--gold);">eu</strong> <span style="color:var(--text-dim);">(had)</span></div>
+        <div class="card-sm"><code>faire</code> → <strong style="color:var(--gold);">fait</strong> <span style="color:var(--text-dim);">(done)</span></div>
+        <div class="card-sm"><code>prendre</code> → <strong style="color:var(--gold);">pris</strong> <span style="color:var(--text-dim);">(taken)</span></div>
+        <div class="card-sm"><code>venir</code> → <strong style="color:var(--gold);">venu</strong> <span style="color:var(--text-dim);">(come)</span></div>
+        <div class="card-sm"><code>voir</code> → <strong style="color:var(--gold);">vu</strong> <span style="color:var(--text-dim);">(seen)</span></div>
+        <div class="card-sm"><code>savoir</code> → <strong style="color:var(--gold);">su</strong> <span style="color:var(--text-dim);">(known)</span></div>
+        <div class="card-sm"><code>pouvoir</code> → <strong style="color:var(--gold);">pu</strong> <span style="color:var(--text-dim);">(been able)</span></div>
+        <div class="card-sm"><code>vouloir</code> → <strong style="color:var(--gold);">voulu</strong> <span style="color:var(--text-dim);">(wanted)</span></div>
+        <div class="card-sm"><code>mettre</code> → <strong style="color:var(--gold);">mis</strong> <span style="color:var(--text-dim);">(put)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMPARFAIT -->
+  <div id="conj-imparfait" class="sub-panel" data-group="conj">
+    <div class="tense-box">
+      <div class="label" style="color:var(--purple);">🟣 Imparfait</div>
+      <p style="font-size:0.9rem;margin-bottom:0.5rem;">Pour les <strong>descriptions</strong> et <strong>habitudes passées</strong>. Formule : radical "nous" présent + terminaisons.</p>
+      <div class="tense-when">
+        <strong>Quand l'utiliser ? (When to use it?)</strong><br>
+        ✅ Description d'une situation passée : <em>Il <span class="highlight">faisait</span> beau.</em> (The weather was nice.)<br>
+        ✅ Habitude passée : <em>Avant, je <span class="highlight">travaillais</span> 12h par jour.</em> (I used to work 12h/day.)<br>
+        ✅ Action en cours interrompue : <em>Je <span class="highlight">dormais</span> quand le téléphone a sonné.</em><br>
+        ⚠️ <strong>TCF :</strong> Utilisez l'imparfait pour décrire votre vie AVANT le Canada.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="label gold">Terminaisons (Endings) — mêmes pour tous les verbes</div>
+      <table class="conj-table" style="margin-top:0.75rem;">
+        <thead><tr><th>Pronom</th><th>Terminaison</th><th>Exemple (parler)</th><th>Exemple (être)</th><th>English</th></tr></thead>
+        <tbody>
+          <tr><td class="pronoun">je</td><td class="form highlight">-ais</td><td>je parl<strong style="color:var(--gold);">ais</strong></td><td>j'ét<strong style="color:var(--gold);">ais</strong></td><td>I was speaking / I was</td></tr>
+          <tr><td class="pronoun">tu</td><td class="form highlight">-ais</td><td>tu parl<strong style="color:var(--gold);">ais</strong></td><td>tu ét<strong style="color:var(--gold);">ais</strong></td><td>you were speaking</td></tr>
+          <tr><td class="pronoun">il/elle</td><td class="form highlight">-ait</td><td>il parl<strong style="color:var(--gold);">ait</strong></td><td>il ét<strong style="color:var(--gold);">ait</strong></td><td>he/she was speaking</td></tr>
+          <tr><td class="pronoun">nous</td><td class="form highlight">-ions</td><td>nous parl<strong style="color:var(--gold);">ions</strong></td><td>nous ét<strong style="color:var(--gold);">ions</strong></td><td>we were speaking</td></tr>
+          <tr><td class="pronoun">vous</td><td class="form highlight">-iez</td><td>vous parl<strong style="color:var(--gold);">iez</strong></td><td>vous ét<strong style="color:var(--gold);">iez</strong></td><td>you were speaking</td></tr>
+          <tr><td class="pronoun">ils/elles</td><td class="form highlight">-aient</td><td>ils parl<strong style="color:var(--gold);">aient</strong></td><td>ils ét<strong style="color:var(--gold);">aient</strong></td><td>they were speaking</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="label red">Passé Composé vs Imparfait — la règle d'or</div>
+      <div style="margin-top:0.75rem;display:grid;gap:0.5rem;">
+        <div class="compare-row">
+          <div class="compare-level" style="background:var(--blue-dim);color:var(--blue);min-width:120px;font-size:0.65rem;">PASSÉ COMPOSÉ<br>Action finie</div>
+          <div class="compare-text">J'<span class="highlight-blue">ai rencontré</span> ma femme en 2015. <span style="color:var(--text-dim);">(One specific event, done)</span></div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-level" style="background:var(--purple-dim);color:var(--purple);min-width:120px;font-size:0.65rem;">IMPARFAIT<br>Décor / habitude</div>
+          <div class="compare-text">Quand je <span class="highlight">vivais</span> en Algérie, je <span class="highlight">travaillais</span> dans la finance. <span style="color:var(--text-dim);">(Background / routine)</span></div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-level" style="background:var(--green-dim);color:var(--green);min-width:120px;font-size:0.65rem;">C1 — LES DEUX</div>
+          <div class="compare-text">Je <span class="highlight">dormais</span> (imparfait – décor) quand mon téléphone <span class="highlight-blue">a sonné</span> (passé composé – action).</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FUTUR -->
+  <div id="conj-futur" class="sub-panel" data-group="conj">
+    <div class="tense-box">
+      <div class="label green">🟢 Futur Simple</div>
+      <p style="font-size:0.9rem;margin-bottom:0.5rem;">Pour les <strong>plans concrets</strong> dans le futur. Formule : infinitif + terminaisons.</p>
+      <div class="tense-when">
+        <strong>Quand l'utiliser ? (When to use it?)</strong><br>
+        ✅ Plans futurs : <em>Je <span class="highlight">travaillerai</span> au Canada.</em> (I will work in Canada.)<br>
+        ✅ Promesses : <em>Je <span class="highlight">ferai</span> tout mon possible.</em> (I will do my best.)<br>
+        ⚠️ <strong>TCF :</strong> Utilisez-le pour "Mes projets futurs" dans la Tâche 1.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="label gold">Terminaisons (mêmes pour tous les verbes réguliers)</div>
+      <table class="conj-table" style="margin-top:0.75rem;">
+        <thead><tr><th>Pronom</th><th>Terminaison</th><th>parler</th><th>finir</th><th>English</th></tr></thead>
+        <tbody>
+          <tr><td class="pronoun">je</td><td class="form highlight">-ai</td><td>je parler<strong style="color:var(--green);">ai</strong></td><td>je finir<strong style="color:var(--green);">ai</strong></td><td>I will speak</td></tr>
+          <tr><td class="pronoun">tu</td><td class="form highlight">-as</td><td>tu parler<strong style="color:var(--green);">as</strong></td><td>tu finir<strong style="color:var(--green);">as</strong></td><td>you will speak</td></tr>
+          <tr><td class="pronoun">il/elle</td><td class="form highlight">-a</td><td>il parler<strong style="color:var(--green);">a</strong></td><td>il finir<strong style="color:var(--green);">a</strong></td><td>he will speak</td></tr>
+          <tr><td class="pronoun">nous</td><td class="form highlight">-ons</td><td>nous parler<strong style="color:var(--green);">ons</strong></td><td>nous finir<strong style="color:var(--green);">ons</strong></td><td>we will speak</td></tr>
+          <tr><td class="pronoun">vous</td><td class="form highlight">-ez</td><td>vous parler<strong style="color:var(--green);">ez</strong></td><td>vous finir<strong style="color:var(--green);">ez</strong></td><td>you will speak</td></tr>
+          <tr><td class="pronoun">ils/elles</td><td class="form highlight">-ont</td><td>ils parler<strong style="color:var(--green);">ont</strong></td><td>ils finir<strong style="color:var(--green);">ont</strong></td><td>they will speak</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="label red">Futurs irréguliers — indispensables</div>
+      <div class="grid-2" style="margin-top:0.75rem;gap:0.5rem;">
+        <div class="card-sm"><code>être</code> → je <strong style="color:var(--green);">serai</strong> (will be)</div>
+        <div class="card-sm"><code>avoir</code> → j'<strong style="color:var(--green);">aurai</strong> (will have)</div>
+        <div class="card-sm"><code>aller</code> → j'<strong style="color:var(--green);">irai</strong> (will go)</div>
+        <div class="card-sm"><code>faire</code> → je <strong style="color:var(--green);">ferai</strong> (will do)</div>
+        <div class="card-sm"><code>vouloir</code> → je <strong style="color:var(--green);">voudrai</strong> (will want)</div>
+        <div class="card-sm"><code>pouvoir</code> → je <strong style="color:var(--green);">pourrai</strong> (will be able)</div>
+        <div class="card-sm"><code>venir</code> → je <strong style="color:var(--green);">viendrai</strong> (will come)</div>
+        <div class="card-sm"><code>savoir</code> → je <strong style="color:var(--green);">saurai</strong> (will know)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONDITIONNEL -->
+  <div id="conj-conditionnel" class="sub-panel" data-group="conj">
+    <div class="tense-box">
+      <div class="label blue">🔷 Conditionnel Présent</div>
+      <p style="font-size:0.9rem;margin-bottom:0.5rem;">Pour la <strong>politesse</strong>, les <strong>souhaits</strong>, et les <strong>hypothèses</strong>. Formule : futur radical + terminaisons imparfait.</p>
+      <div class="tense-when">
+        <strong>Quand l'utiliser ? (When to use it?)</strong><br>
+        ✅ Politesse : <em>Je <span class="highlight">voudrais</span> un café.</em> (I would like a coffee.)<br>
+        ✅ Souhait : <em>J'<span class="highlight">aimerais</span> vivre au Canada.</em> (I would love to live in Canada.)<br>
+        ✅ Hypothèse : <em>Si j'avais le temps, je <span class="highlight">voyagerais</span>.</em> (If I had time, I would travel.)<br>
+        ✅ <strong>TCF Tâche 2</strong> : <em>Serait-il possible de…? / Cela vous dérangerait-il de…?</em>
+      </div>
+    </div>
+
+    <div class="card">
+      <table class="conj-table">
+        <thead><tr><th>Pronom</th><th>parler (parler-)</th><th>être (ser-)</th><th>avoir (aur-)</th><th>English</th></tr></thead>
+        <tbody>
+          <tr><td class="pronoun">je</td><td class="form highlight">parlerais</td><td class="form" style="color:var(--blue);">serais</td><td class="form" style="color:var(--blue);">aurais</td><td>I would speak/be/have</td></tr>
+          <tr><td class="pronoun">tu</td><td class="form highlight">parlerais</td><td class="form" style="color:var(--blue);">serais</td><td class="form" style="color:var(--blue);">aurais</td><td>you would…</td></tr>
+          <tr><td class="pronoun">il/elle</td><td class="form highlight">parlerait</td><td class="form" style="color:var(--blue);">serait</td><td class="form" style="color:var(--blue);">aurait</td><td>he/she would…</td></tr>
+          <tr><td class="pronoun">nous</td><td class="form highlight">parlerions</td><td class="form" style="color:var(--blue);">serions</td><td class="form" style="color:var(--blue);">aurions</td><td>we would…</td></tr>
+          <tr><td class="pronoun">vous</td><td class="form highlight">parleriez</td><td class="form" style="color:var(--blue);">seriez</td><td class="form" style="color:var(--blue);">auriez</td><td>you would…</td></tr>
+          <tr><td class="pronoun">ils/elles</td><td class="form highlight">parleraient</td><td class="form" style="color:var(--blue);">seraient</td><td class="form" style="color:var(--blue);">auraient</td><td>they would…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SUBJONCTIF -->
+  <div id="conj-subjonctif" class="sub-panel" data-group="conj">
+    <div class="tense-box">
+      <div class="label" style="color:var(--purple);">🟣 Subjonctif Présent — Niveau C1</div>
+      <p style="font-size:0.9rem;margin-bottom:0.5rem;">Utilisé après certaines expressions de <strong>nécessité, doute, émotion, volonté</strong>. Formule : ils (présent) + terminaisons.</p>
+      <div class="tense-when">
+        <strong>Déclencheurs (Triggers) :</strong><br>
+        ✅ <em>Il faut que + <span class="highlight">subjonctif</span></em> — It is necessary that…<br>
+        ✅ <em>Je veux que + <span class="highlight">subjonctif</span></em> — I want (someone) to…<br>
+        ✅ <em>Bien que + <span class="highlight">subjonctif</span></em> — Although…<br>
+        ✅ <em>Pour que + <span class="highlight">subjonctif</span></em> — So that…<br>
+        ✅ <em>Il est important que + <span class="highlight">subjonctif</span></em>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="label gold">Terminaisons du subjonctif</div>
+      <table class="conj-table" style="margin-top:0.75rem;">
+        <thead><tr><th>Pronom</th><th>parler</th><th>finir</th><th>être</th><th>avoir</th></tr></thead>
+        <tbody>
+          <tr><td class="pronoun">que je</td><td class="form highlight">parle</td><td class="form highlight">finisse</td><td class="form" style="color:var(--purple);">sois</td><td class="form" style="color:var(--purple);">aie</td></tr>
+          <tr><td class="pronoun">que tu</td><td class="form highlight">parles</td><td class="form highlight">finisses</td><td class="form" style="color:var(--purple);">sois</td><td class="form" style="color:var(--purple);">aies</td></tr>
+          <tr><td class="pronoun">qu'il/elle</td><td class="form highlight">parle</td><td class="form highlight">finisse</td><td class="form" style="color:var(--purple);">soit</td><td class="form" style="color:var(--purple);">ait</td></tr>
+          <tr><td class="pronoun">que nous</td><td class="form highlight">parlions</td><td class="form highlight">finissions</td><td class="form" style="color:var(--purple);">soyons</td><td class="form" style="color:var(--purple);">ayons</td></tr>
+          <tr><td class="pronoun">que vous</td><td class="form highlight">parliez</td><td class="form highlight">finissiez</td><td class="form" style="color:var(--purple);">soyez</td><td class="form" style="color:var(--purple);">ayez</td></tr>
+          <tr><td class="pronoun">qu'ils/elles</td><td class="form highlight">parlent</td><td class="form highlight">finissent</td><td class="form" style="color:var(--purple);">soient</td><td class="form" style="color:var(--purple);">aient</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="label green">Exemples C1 pour le TCF</div>
+      <div style="display:grid;gap:0.6rem;margin-top:0.5rem;font-size:0.9rem;line-height:1.7;">
+        <div class="card-sm card-accent-purple">Il est essentiel que le gouvernement <span class="highlight">mette</span> en place des politiques d'intégration. <span style="color:var(--text-dim);">(It is essential that the government put in place...)</span></div>
+        <div class="card-sm card-accent-purple">Bien que cette solution <span class="highlight">soit</span> efficace, elle présente des limites. <span style="color:var(--text-dim);">(Although this solution is effective, it has limits.)</span></div>
+        <div class="card-sm card-accent-purple">Je veux que mon avenir au Canada <span class="highlight">soit</span> stable et prospère. <span style="color:var(--text-dim);">(I want my future in Canada to be stable.)</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ GRAMMAIRE ══════════════════ -->
+<div id="grammaire" class="panel">
+  <div class="sec-hd">
+    <div class="sec-icon blue">📚</div>
+    <div>
+      <div class="sec-title">Grammaire Essentielle</div>
+      <div class="sec-sub">Articles · Prépositions · Pronoms · Accord · Structures C1</div>
+    </div>
+  </div>
+
+  <div class="sub-tabs">
+    <div class="sub-tab active" onclick="switchSub('gram','gram-articles',this)">Articles</div>
+    <div class="sub-tab" onclick="switchSub('gram','gram-preps',this)">Prépositions</div>
+    <div class="sub-tab" onclick="switchSub('gram','gram-pronoms',this)">Pronoms</div>
+    <div class="sub-tab" onclick="switchSub('gram','gram-accord',this)">Accord</div>
+    <div class="sub-tab" onclick="switchSub('gram','gram-c1',this)">Structures C1 ⭐</div>
+  </div>
+
+  <div id="gram-articles" class="sub-panel active" data-group="gram">
+    <div class="card">
+      <div class="label gold">Articles — Le système complet</div>
+      <table class="conj-table" style="margin-top:0.75rem;">
+        <thead><tr><th>Type</th><th>Masculin</th><th>Féminin</th><th>Pluriel</th><th>Usage</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Défini</strong><br><span style="font-size:0.78rem;color:var(--text-dim);">(the)</span></td><td class="form highlight">le / l'</td><td class="form highlight">la / l'</td><td class="form highlight">les</td><td class="translation">Chose spécifique ou connue</td></tr>
+          <tr><td><strong>Indéfini</strong><br><span style="font-size:0.78rem;color:var(--text-dim);">(a / an)</span></td><td class="form" style="color:var(--blue);">un</td><td class="form" style="color:var(--blue);">une</td><td class="form" style="color:var(--blue);">des</td><td class="translation">Chose non spécifique</td></tr>
+          <tr><td><strong>Partitif</strong><br><span style="font-size:0.78rem;color:var(--text-dim);">(some)</span></td><td class="form" style="color:var(--green);">du (de + le)</td><td class="form" style="color:var(--green);">de la</td><td class="form" style="color:var(--green);">des</td><td class="translation">Quantité non précisée</td></tr>
+        </tbody>
+      </table>
+      <div class="alert" style="margin-top:1rem;">
+        <strong>⚠️ Après une négation</strong> — du/de la/des → <code>de</code> (ou <code>d'</code>)<br>
+        <span style="font-size:0.88rem;">Je mange <span style="color:var(--green);">du</span> pain. → Je ne mange <span style="color:var(--red);">pas de</span> pain.</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="gram-preps" class="sub-panel" data-group="gram">
+    <div class="card">
+      <div class="label gold">Prépositions de lieu — pays et villes</div>
+      <table class="conj-table" style="margin-top:0.75rem;">
+        <thead><tr><th>Contexte</th><th>Préposition</th><th>Exemple</th><th>English</th></tr></thead>
+        <tbody>
+          <tr><td>Ville</td><td class="form highlight">à</td><td>Je vis <strong>à</strong> Montréal.</td><td>I live in Montreal.</td></tr>
+          <tr><td>Pays masc.</td><td class="form highlight">au</td><td>Je vais <strong>au</strong> Canada.</td><td>I'm going to Canada.</td></tr>
+          <tr><td>Pays fém.</td><td class="form highlight">en</td><td>Je vis <strong>en</strong> France.</td><td>I live in France.</td></tr>
+          <tr><td>Pays pluriel</td><td class="form highlight">aux</td><td>Je suis <strong>aux</strong> États-Unis.</td><td>I'm in the United States.</td></tr>
+          <tr><td>Chez qqn</td><td class="form highlight">chez</td><td>Je suis <strong>chez</strong> mon ami.</td><td>I'm at my friend's place.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="label blue">Prépositions de but — indispensables au TCF</div>
+      <div class="conn-grid">
+        <div class="conn-item"><div class="fr">afin de + infinitif</div><div class="en">in order to</div><div class="use">Je suis venu afin de <em>travailler</em>.</div></div>
+        <div class="conn-item"><div class="fr">pour + infinitif</div><div class="en">to / in order to</div><div class="use">Je travaille pour <em>réussir</em>.</div></div>
+        <div class="conn-item"><div class="fr">dans le but de</div><div class="en">with the goal of</div><div class="use">Dans le but de <em>progresser</em>…</div></div>
+        <div class="conn-item"><div class="fr">de manière à</div><div class="en">so as to (C1)</div><div class="use">De manière à <em>améliorer</em> mes…</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="gram-pronoms" class="sub-panel" data-group="gram">
+    <div class="card">
+      <div class="label gold">Pronoms personnels — tableau complet</div>
+      <table class="conj-table" style="margin-top:0.75rem;">
+        <thead><tr><th>Fonction</th><th>1ère</th><th>2ème</th><th>3ème masc</th><th>3ème fém</th><th>Pluriel</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Sujet</strong></td><td class="form highlight">je</td><td>tu / vous</td><td>il</td><td>elle</td><td>ils / elles</td></tr>
+          <tr><td><strong>COD</strong><br><span style="font-size:0.75rem;color:var(--text-dim);">Direct object</span></td><td class="form" style="color:var(--blue);">me</td><td>te / vous</td><td>le</td><td>la</td><td>les</td></tr>
+          <tr><td><strong>COI</strong><br><span style="font-size:0.75rem;color:var(--text-dim);">Indirect object</span></td><td class="form" style="color:var(--green);">me</td><td>te / vous</td><td colspan="2">lui</td><td>leur</td></tr>
+          <tr><td><strong>Réfléchi</strong></td><td class="form" style="color:var(--purple);">me</td><td>te</td><td colspan="2">se</td><td>se</td></tr>
+        </tbody>
+      </table>
+      <div class="tip" style="margin-top:1rem;margin-bottom:0;">
+        <strong>💡 Y et EN :</strong><br>
+        <code>y</code> = à + lieu/chose : <em>Tu vas au Canada ? — Oui, j'<span class="highlight">y</span> vais.</em><br>
+        <code>en</code> = de + chose/quantité : <em>Tu as du pain ? — Oui, j'<span class="highlight">en</span> ai.</em>
+      </div>
+    </div>
+  </div>
+
+  <div id="gram-accord" class="sub-panel" data-group="gram">
+    <div class="card">
+      <div class="label gold">Règles d'accord essentielles</div>
+      <div style="display:grid;gap:0.75rem;margin-top:0.75rem;font-size:0.9rem;line-height:1.7;">
+        <div class="card-sm card-accent-blue"><strong>Adjectifs :</strong> s'accordent avec le nom<br><em>un homme intelligent → une femme intelligen<span class="highlight">te</span> → des hommes intelligen<span class="highlight">ts</span></em></div>
+        <div class="card-sm card-accent-blue"><strong>Passé composé avec ÊTRE :</strong> accord avec le sujet<br><em>Il est allé. → Elle est allé<span class="highlight">e</span>. → Elles sont allé<span class="highlight">es</span>.</em></div>
+        <div class="card-sm card-accent-blue"><strong>Passé composé avec AVOIR :</strong> accord avec le COD si placé avant<br><em>La lettre que j'ai écri<span class="highlight">te</span>.</em> (la lettre = féminin, placé avant)</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="gram-c1" class="sub-panel" data-group="gram">
+    <div class="card">
+      <div class="label green">Structures C1 — à intégrer dans vos réponses</div>
+      <div style="display:grid;gap:0.6rem;margin-top:0.75rem;font-size:0.88rem;line-height:1.7;">
+        <div class="card-sm card-accent-green"><strong>Nominalisation :</strong> <em>Le gouvernement a décidé → La décision du gouvernement</em> (C1 uses nouns more than verbs)</div>
+        <div class="card-sm card-accent-green"><strong>Voix passive :</strong> <em>Le rapport a été publié par le ministère.</em> (The report was published by...)</div>
+        <div class="card-sm card-accent-green"><strong>Gérondif :</strong> <em>En travaillant dur, on réussit.</em> (By working hard, one succeeds.)</div>
+        <div class="card-sm card-accent-green"><strong>Mise en relief :</strong> <em>C'est la langue qui me passionne.</em> / <em>Ce qui m'inquiète, c'est...</em></div>
+        <div class="card-sm card-accent-green"><strong>Hypothèse conditionnelle :</strong> <em>Si j'avais su, j'aurais agi différemment.</em> (If I had known, I would have acted differently.)</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ VOCABULAIRE ══════════════════ -->
+<div id="vocabulaire" class="panel">
+  <div class="sec-hd">
+    <div class="sec-icon purple">🧩</div>
+    <div>
+      <div class="sec-title">Vocabulaire par Thème</div>
+      <div class="sec-sub">Thèmes TCF + Connecteurs logiques + Expressions C1 + Photo-vocabulaire</div>
+    </div>
+  </div>
+
+  <div class="sub-tabs">
+    <div class="sub-tab active" onclick="switchSub('voc','voc-themes',this)">Thèmes TCF</div>
+    <div class="sub-tab" onclick="switchSub('voc','voc-connectors',this)">Connecteurs</div>
+    <div class="sub-tab" onclick="switchSub('voc','voc-c1exp',this)">Expressions C1</div>
+    <div class="sub-tab" onclick="switchSub('voc','voc-photos',this)">📸 Photos</div>
+  </div>
+
+  <div id="voc-themes" class="sub-panel active" data-group="voc">
+    <div id="theme-vocab-container"></div>
+  </div>
+
+  <div id="voc-connectors" class="sub-panel" data-group="voc">
+    <div class="card">
+      <div class="label gold">Connecteurs logiques — votre arsenal argumentatif</div>
+      <div style="margin-top:1rem;">
+        <div class="label blue" style="margin-bottom:0.5rem;">➕ Ajouter (Adding)</div>
+        <div class="conn-grid" style="margin-bottom:1.25rem;">
+          <div class="conn-item"><div class="fr">De plus</div><div class="en">Moreover</div><div class="use">De plus, cette méthode est efficace.</div></div>
+          <div class="conn-item"><div class="fr">Par ailleurs</div><div class="en">Furthermore</div><div class="use">Par ailleurs, il convient de noter…</div></div>
+          <div class="conn-item"><div class="fr">D'autant plus que</div><div class="en">All the more so</div><div class="use">D'autant plus que les données le confirment.</div></div>
+          <div class="conn-item"><div class="fr">Qui plus est</div><div class="en">What's more (C1)</div><div class="use">Qui plus est, les résultats sont excellents.</div></div>
+        </div>
+        <div class="label red" style="margin-bottom:0.5rem;">↔️ Opposer (Contrasting)</div>
+        <div class="conn-grid" style="margin-bottom:1.25rem;">
+          <div class="conn-item"><div class="fr">Cependant</div><div class="en">However</div><div class="use">Cependant, des problèmes persistent.</div></div>
+          <div class="conn-item"><div class="fr">Néanmoins</div><div class="en">Nevertheless</div><div class="use">Néanmoins, des solutions existent.</div></div>
+          <div class="conn-item"><div class="fr">En revanche</div><div class="en">On the other hand</div><div class="use">En revanche, l'autre option est viable.</div></div>
+          <div class="conn-item"><div class="fr">Or</div><div class="en">Yet (C1)</div><div class="use">Or, la réalité est tout autre.</div></div>
+          <div class="conn-item"><div class="fr">Pourtant</div><div class="en">Yet / Still</div><div class="use">Pourtant, les faits sont clairs.</div></div>
+          <div class="conn-item"><div class="fr">Bien que + subj.</div><div class="en">Although (C1)</div><div class="use">Bien que cela soit difficile…</div></div>
+        </div>
+        <div class="label green" style="margin-bottom:0.5rem;">🎯 Conclure (Concluding)</div>
+        <div class="conn-grid" style="margin-bottom:1.25rem;">
+          <div class="conn-item"><div class="fr">En définitive</div><div class="en">Ultimately</div><div class="use">En définitive, ce projet est viable.</div></div>
+          <div class="conn-item"><div class="fr">Force est de constater</div><div class="en">One must acknowledge</div><div class="use">Force est de constater que…</div></div>
+          <div class="conn-item"><div class="fr">Il apparaît que</div><div class="en">It appears that</div><div class="use">Il apparaît que les résultats sont positifs.</div></div>
+          <div class="conn-item"><div class="fr">En somme</div><div class="en">In short</div><div class="use">En somme, la situation est maîtrisée.</div></div>
+        </div>
+        <div class="label mid" style="margin-bottom:0.5rem;">🔍 Cause / But (Cause / Purpose)</div>
+        <div class="conn-grid">
+          <div class="conn-item"><div class="fr">Puisque</div><div class="en">Since / Because</div><div class="use">Puisque le marché évolue…</div></div>
+          <div class="conn-item"><div class="fr">Étant donné que</div><div class="en">Given that</div><div class="use">Étant donné que les délais sont courts…</div></div>
+          <div class="conn-item"><div class="fr">Afin de + inf.</div><div class="en">In order to</div><div class="use">Afin de progresser, il faut pratiquer.</div></div>
+          <div class="conn-item"><div class="fr">Dans le but de</div><div class="en">With the aim of</div><div class="use">Dans le but d'améliorer mes résultats…</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="voc-c1exp" class="sub-panel" data-group="voc">
+    <div class="card">
+      <div class="label green">Expressions C1 — remplacez vos mots simples</div>
+      <table class="conj-table" style="margin-top:0.75rem;">
+        <thead><tr><th>A2 (simple)</th><th>B2 (meilleur)</th><th>C1 (excellent)</th></tr></thead>
+        <tbody>
+          <tr><td>beaucoup</td><td class="form">davantage</td><td class="form highlight">considérablement / de manière significative</td></tr>
+          <tr><td>important</td><td class="form">majeur</td><td class="form highlight">fondamental / incontournable</td></tr>
+          <tr><td>problème</td><td class="form">défi / enjeu</td><td class="form highlight">contrainte / problématique</td></tr>
+          <tr><td>montrer</td><td class="form">démontrer</td><td class="form highlight">mettre en évidence / révéler</td></tr>
+          <tr><td>penser</td><td class="form">estimer / considérer</td><td class="form highlight">être d'avis que / soutenir que</td></tr>
+          <tr><td>utiliser</td><td class="form">recourir à</td><td class="form highlight">tirer parti de / exploiter</td></tr>
+          <tr><td>avoir besoin de</td><td class="form">nécessiter</td><td class="form highlight">requérir / s'avérer indispensable</td></tr>
+          <tr><td>commencer</td><td class="form">initier / entamer</td><td class="form highlight">amorcer / enclencher</td></tr>
+          <tr><td>faire face à</td><td class="form">confronter</td><td class="form highlight">se heurter à / être confronté à</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="voc-photos" class="sub-panel" data-group="voc">
+    <div class="tip"><strong>📸 Comment utiliser cette section :</strong> Regardez chaque image (représentée par un emoji). Dites à voix haute tout ce que vous voyez. Puis lisez le vocabulaire. Allez sur <a href="https://www.google.fr/imghp" target="_blank" style="color:var(--blue);">Google Images</a> et cherchez chaque thème pour voir de vraies photos.</div>
+    <div id="photo-vocab-container"></div>
+  </div>
+</div>
+
+<!-- ══════════════════ ORAL ══════════════════ -->
+<div id="oral" class="panel">
+  <div class="sec-hd">
+    <div class="sec-icon green">🗣️</div>
+    <div>
+      <div class="sec-title">Expression Orale</div>
+      <div class="sec-sub">Tâche 1 · Tâche 2 · Tâche 3 · Timers · Modèles B2/C1</div>
+    </div>
+  </div>
+
+  <div class="sub-tabs">
+    <div class="sub-tab active" onclick="switchSub('oral','oral-t1',this)">Tâche 1 – Présentation</div>
+    <div class="sub-tab" onclick="switchSub('oral','oral-t2',this)">Tâche 2 – Jeu de rôle</div>
+    <div class="sub-tab" onclick="switchSub('oral','oral-t3',this)">Tâche 3 – Opinion</div>
+    <div class="sub-tab" onclick="switchSub('oral','oral-recup',this)">Phrases de secours</div>
+  </div>
+
+  <div id="oral-t1" class="sub-panel active" data-group="oral">
+    <div class="card" style="background:var(--surface2);">
+      <div class="label red">🎙️ Tâche 1 — Présentation (10 min · 4 pts)</div>
+      <p style="font-size:0.9rem;line-height:1.7;">Parlez de vous pendant 2 min 30 minimum. Suivez cet ordre exact.</p>
+    </div>
+    <div style="display:grid;gap:0.4rem;margin-bottom:1.25rem;">
+      <div class="compare-row"><div class="compare-level" style="background:var(--red-dim);color:var(--red);min-width:36px;">1</div><div class="compare-text"><strong>Identité</strong> — Nom, prénom, âge<br><span style="color:var(--text-dim);font-size:0.82rem;">Je m'appelle… J'ai … ans. (My name is… I am … years old.)</span></div></div>
+      <div class="compare-row"><div class="compare-level" style="background:var(--red-dim);color:var(--red);min-width:36px;">2</div><div class="compare-text"><strong>Famille</strong> — Marié(e), enfants<br><span style="color:var(--text-dim);font-size:0.82rem;">Je suis marié(e) et j'ai deux enfants. / Je suis célibataire.</span></div></div>
+      <div class="compare-row"><div class="compare-level" style="background:var(--red-dim);color:var(--red);min-width:36px;">3</div><div class="compare-text"><strong>Localisation</strong> — Ville actuelle + origine<br><span style="color:var(--text-dim);font-size:0.82rem;">Je vis à Montréal depuis… ans. Je suis originaire de… (I am from…)</span></div></div>
+      <div class="compare-row"><div class="compare-level" style="background:var(--red-dim);color:var(--red);min-width:36px;">4</div><div class="compare-text"><strong>Études</strong> — Diplôme, université, année<br><span style="color:var(--text-dim);font-size:0.82rem;">J'ai obtenu un diplôme en… en 20… à l'université de…</span></div></div>
+      <div class="compare-row"><div class="compare-level" style="background:var(--red-dim);color:var(--red);min-width:36px;">5</div><div class="compare-text"><strong>Travail</strong> — Poste précis + détails<br><span style="color:var(--text-dim);font-size:0.82rem;">Actuellement, je travaille comme… dans le domaine de…</span></div></div>
+      <div class="compare-row"><div class="compare-level" style="background:var(--red-dim);color:var(--red);min-width:36px;">6</div><div class="compare-text"><strong>Loisirs</strong> — 2-3 exemples<br><span style="color:var(--text-dim);font-size:0.82rem;">En dehors du travail, je consacre du temps à… (Outside work, I dedicate time to…)</span></div></div>
+      <div class="compare-row"><div class="compare-level" style="background:var(--red-dim);color:var(--red);min-width:36px;">7</div><div class="compare-text"><strong>Raison Canada</strong> — avec connecteurs<br><span style="color:var(--text-dim);font-size:0.82rem;">Je suis venu(e) au Canada <span class="highlight">afin de</span>… <span class="highlight">puisque</span>… <span class="highlight">ce qui m'a permis de</span>…</span></div></div>
+      <div class="compare-row"><div class="compare-level" style="background:var(--red-dim);color:var(--red);min-width:36px;">8</div><div class="compare-text"><strong>Projets futurs</strong> — futur + conditionnel<br><span style="color:var(--text-dim);font-size:0.82rem;">À l'avenir, j'envisage de… / J'aimerais… / Ce qui me permettrait de…</span></div></div>
+    </div>
+
+    <div class="card">
+      <div class="label gold">Progression A1 → B2 → C1</div>
+      <div style="display:grid;gap:0.5rem;margin-top:0.75rem;">
+        <div class="compare-row"><div class="compare-level a1-col">A1</div><div class="compare-text" style="color:var(--text-dim);">Je suis venu au Canada pour le travail.</div></div>
+        <div class="compare-row"><div class="compare-level b2-col">B2</div><div class="compare-text">Je suis venu au Canada <span class="highlight-blue">afin de</span> développer ma carrière, <span class="highlight-blue">car</span> le marché offre davantage d'opportunités.</div></div>
+        <div class="compare-row"><div class="compare-level c1-col">C1</div><div class="compare-text">Je suis venu au Canada <span class="highlight">afin de</span> développer ma carrière dans le domaine analytique, <span class="highlight">puisque</span> le marché canadien offre des opportunités structurées et une culture orientée performance — <span class="highlight">ce qui m'a permis de</span> progresser significativement.</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="label mid">⏱ Timer — Tâche 1</div>
+      <div class="timer" id="timer-t1">02:30</div>
+      <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+        <button class="btn btn-red" onclick="startT('timer-t1',150)">▶ Démarrer (2m30)</button>
+        <button class="btn btn-ghost" onclick="resetT('timer-t1',150)">↺ Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="oral-t2" class="sub-panel" data-group="oral">
+    <div class="card" style="background:var(--surface2);">
+      <div class="label green">🎭 Tâche 2 — Jeu de rôle (6 pts · 3m30)</div>
+      <p style="font-size:0.9rem;">Vous louez la maison de votre collègue. Posez 12 questions minimum. Négociez.</p>
+    </div>
+
+    <div class="card">
+      <div class="label gold">5 formes de questions — maîtrisez-les toutes</div>
+      <div style="display:grid;gap:0.5rem;margin-top:0.75rem;font-size:0.88rem;">
+        <div class="card-sm card-accent-gold"><strong>1. Intonation (A2) :</strong> Tu as combien de chambres <span class="highlight">?</span></div>
+        <div class="card-sm card-accent-blue"><strong>2. Est-ce que (B1) :</strong> <span class="highlight-blue">Est-ce que</span> la maison est proche du métro ?</div>
+        <div class="card-sm card-accent-green"><strong>3. Inversion (B2) :</strong> <span class="highlight-green">Pourriez-vous</span> me décrire l'environnement ?</div>
+        <div class="card-sm" style="border-left:3px solid var(--purple);"><strong>4. Tag question (B2) :</strong> Le loyer est négociable, <span class="highlight">n'est-ce pas ?</span></div>
+        <div class="card-sm card-accent-red"><strong>5. Mot interrogatif (B2+) :</strong> <span style="color:var(--red);">Quel est exactement</span> le tarif hebdomadaire ?</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="label blue">Formules de négociation B2/C1</div>
+      <div style="display:grid;gap:0.4rem;margin-top:0.5rem;font-size:0.88rem;line-height:1.7;">
+        <div class="card-sm"><code>Je voudrais / J'aimerais…</code> → I would like… <span style="color:var(--text-dim);">(B2)</span></div>
+        <div class="card-sm"><code>Serait-il possible de… ?</code> → Would it be possible to…? <span style="color:var(--text-dim);">(B2)</span></div>
+        <div class="card-sm"><code>Cela vous dérangerait-il de… ?</code> → Would you mind…? <span style="color:var(--text-dim);">(C1)</span></div>
+        <div class="card-sm"><code>Pourriez-vous me préciser… ?</code> → Could you clarify…? <span style="color:var(--text-dim);">(B2)</span></div>
+        <div class="card-sm"><code>Si je comprends bien…</code> → If I understand correctly… <span style="color:var(--text-dim);">(B2)</span></div>
+        <div class="card-sm"><code>Je me permets d'insister sur…</code> → I would like to emphasize… <span style="color:var(--text-dim);">(C1)</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="label mid">⏱ Timer — Tâche 2</div>
+      <div class="timer" id="timer-t2">03:30</div>
+      <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+        <button class="btn btn-red" onclick="startT('timer-t2',210)">▶ Démarrer</button>
+        <button class="btn btn-ghost" onclick="resetT('timer-t2',210)">↺ Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="oral-t3" class="sub-panel" data-group="oral">
+    <div class="card" style="background:var(--surface2);">
+      <div class="label purple">💬 Tâche 3 — Point de vue (4 pts · 3-4 min)</div>
+      <p style="font-size:0.9rem;">Donnez votre opinion structurée sur un sujet de société. Utilisez la structure en 5 parties.</p>
+    </div>
+    <div id="opinion-t3-container"></div>
+    <div class="card">
+      <div class="label mid">⏱ Timer — Tâche 3</div>
+      <div class="timer" id="timer-t3">03:00</div>
+      <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+        <button class="btn btn-red" onclick="startT('timer-t3',180)">▶ Démarrer</button>
+        <button class="btn btn-ghost" onclick="resetT('timer-t3',180)">↺ Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="oral-recup" class="sub-panel" data-group="oral">
+    <div class="card">
+      <div class="label gold">Phrases de récupération — si vous bloquez</div>
+      <div style="display:grid;gap:0.6rem;margin-top:0.75rem;font-size:0.9rem;">
+        <div class="card-sm card-accent-blue"><strong>Vous n'avez pas compris :</strong><br><em>« Pourriez-vous reformuler la question, s'il vous plaît ? »</em><br><span style="color:var(--text-dim);font-size:0.82rem;">Could you rephrase the question, please?</span></div>
+        <div class="card-sm card-accent-blue"><strong>Vous cherchez vos mots :</strong><br><em>« Comment dire… » / « C'est-à-dire… » / « En d'autres termes… »</em><br><span style="color:var(--text-dim);font-size:0.82rem;">How do I say… / That is to say… / In other words…</span></div>
+        <div class="card-sm card-accent-gold"><strong>Gagner du temps :</strong><br><em>« C'est une très bonne question. En ce qui me concerne… »</em><br><span style="color:var(--text-dim);font-size:0.82rem;">That's a great question. As far as I'm concerned…</span></div>
+        <div class="card-sm card-accent-green"><strong>Structurer votre réponse :</strong><br><em>« D'une part… d'autre part… » / « Premièrement… Ensuite… Enfin… »</em><br><span style="color:var(--text-dim);font-size:0.82rem;">On one hand… on the other hand… / First… Then… Finally…</span></div>
+        <div class="card-sm card-accent-purple"><strong>Exprimer une concession (C1) :</strong><br><em>« Certes, on peut comprendre ce point de vue. Cependant… »</em><br><span style="color:var(--text-dim);font-size:0.82rem;">Admittedly, one can understand this point of view. However…</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ ÉCRIT ══════════════════ -->
+<div id="ecrit" class="panel">
+  <div class="sec-hd">
+    <div class="sec-icon gold">✍️</div>
+    <div>
+      <div class="sec-title">Expression Écrite</div>
+      <div class="sec-sub">3 Tâches · Modèles · Structure argumentative · Compteur de mots</div>
+    </div>
+  </div>
+
+  <div class="sub-tabs">
+    <div class="sub-tab active" onclick="switchSub('ec','ec-t1',this)">Tâche 1 · Message</div>
+    <div class="sub-tab" onclick="switchSub('ec','ec-t2',this)">Tâche 2 · Lettre</div>
+    <div class="sub-tab" onclick="switchSub('ec','ec-t3',this)">Tâche 3 ⭐ Argumentation</div>
+  </div>
+
+  <div id="ec-t1" class="sub-panel active" data-group="ec">
+    <div class="card" style="background:var(--surface2);"><div class="label blue">📝 Tâche 1 — Message court (40–50 mots)</div><p>Vous avez reçu un colis endommagé. Écrivez un message au service client pour signaler le problème et demander un remplacement.</p></div>
+    <textarea id="t1-area" placeholder="Écrivez votre message ici... (40–50 mots)"></textarea>
+    <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1rem;">
+      <button class="btn btn-gold" onclick="countW('t1-area','t1-cnt')">Compter les mots</button>
+      <span id="t1-cnt" style="align-self:center;font-size:0.85rem;color:var(--text-mid);font-family:'JetBrains Mono',monospace;"></span>
+      <button class="btn btn-ghost" onclick="toggleModel('m-t1')">Voir modèle B2</button>
+    </div>
+    <div id="m-t1" style="display:none;" class="card card-accent-gold">
+      <div class="label gold">Modèle B2</div>
+      <p style="font-size:0.9rem;line-height:1.8;">Madame, Monsieur,<br><br>
+      Je me permets de vous contacter suite à la réception de ma commande, livrée le 10 mars. À l'ouverture du colis, j'ai constaté que l'article était endommagé. Je vous serais reconnaissant(e) de bien vouloir procéder à un remplacement dans les meilleurs délais.<br><br>
+      Cordiales salutations.</p>
+    </div>
+    <div class="card">
+      <div class="label blue">Formules indispensables — courriel formel</div>
+      <div style="display:grid;gap:0.4rem;margin-top:0.5rem;font-size:0.85rem;">
+        <div class="card-sm"><code>Je me permets de vous contacter…</code> <span style="color:var(--text-mid);">→ I am writing to you…</span></div>
+        <div class="card-sm"><code>Suite à / À la suite de…</code> <span style="color:var(--text-mid);">→ Following…</span></div>
+        <div class="card-sm"><code>Je vous serais reconnaissant(e) de…</code> <span style="color:var(--text-mid);">→ I would be grateful if…</span></div>
+        <div class="card-sm"><code>Dans les meilleurs délais</code> <span style="color:var(--text-mid);">→ As soon as possible</span></div>
+        <div class="card-sm"><code>Dans l'attente de votre réponse…</code> <span style="color:var(--text-mid);">→ Awaiting your reply…</span></div>
+        <div class="card-sm"><code>Veuillez agréer mes salutations distinguées.</code> <span style="color:var(--text-mid);">→ Yours sincerely / Yours faithfully</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ec-t2" class="sub-panel" data-group="ec">
+    <div class="card" style="background:var(--surface2);"><div class="label blue">📝 Tâche 2 — Lettre formelle (75–100 mots)</div><p>Vous souhaitez faire du bénévolat dans votre ville. Écrivez à l'organisation responsable pour vous présenter et demander des informations.</p></div>
+    <textarea id="t2-area" placeholder="Écrivez votre lettre ici... (75–100 mots)" style="min-height:160px;"></textarea>
+    <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1rem;">
+      <button class="btn btn-gold" onclick="countW('t2-area','t2-cnt')">Compter les mots</button>
+      <span id="t2-cnt" style="align-self:center;font-size:0.85rem;color:var(--text-mid);font-family:'JetBrains Mono',monospace;"></span>
+      <button class="btn btn-ghost" onclick="toggleModel('m-t2')">Voir modèle C1</button>
+    </div>
+    <div id="m-t2" style="display:none;" class="card card-accent-gold">
+      <div class="label gold">Modèle C1 (95 mots)</div>
+      <p style="font-size:0.9rem;line-height:1.8;">Madame, Monsieur,<br><br>Résidant à Montréal depuis deux ans, je souhaite m'impliquer davantage dans la vie communautaire. C'est dans cette optique que je vous adresse ma candidature pour intégrer votre programme de bénévolat.<br><br>Titulaire d'un diplôme en communication et fort(e) d'une expérience associative, je suis disponible les week-ends et certains soirs. Pourriez-vous m'informer des démarches à suivre pour finaliser mon inscription ?<br><br>Je reste à votre disposition pour tout entretien.<br>Veuillez agréer, Madame, Monsieur, mes salutations distinguées.</p>
+    </div>
+  </div>
+
+  <div id="ec-t3" class="sub-panel" data-group="ec">
+    <div class="card" style="background:linear-gradient(135deg,rgba(232,70,74,0.1),rgba(232,70,74,0.03));border-color:rgba(232,70,74,0.3);">
+      <div class="label red">⭐ Tâche 3 — Texte argumentatif (250 mots min · LA PLUS IMPORTANTE)</div>
+      <p style="font-size:0.9rem;line-height:1.7;">« Le télétravail représente l'avenir du monde professionnel. » Donnez votre point de vue avec des arguments précis et des exemples concrets.</p>
+    </div>
+    <div class="card" style="margin-bottom:1rem;">
+      <div class="label gold">Structure obligatoire en 5 parties</div>
+      <div style="display:grid;gap:0.4rem;margin-top:0.75rem;">
+        <div class="week-row"><div class="week-num"><span>1</span>Intro</div><div class="week-content"><strong>Introduction + prise de position</strong><p>Présentez le sujet et donnez votre opinion principale. Ex: "Le télétravail suscite un intérêt croissant…"</p></div></div>
+        <div class="week-row"><div class="week-num"><span>2</span>Arg 1</div><div class="week-content"><strong>Premier argument + exemple</strong><p>"D'une part, cette modalité favorise… Par exemple, selon une étude…"</p></div></div>
+        <div class="week-row"><div class="week-num"><span>3</span>Arg 2</div><div class="week-content"><strong>Deuxième argument + exemple</strong><p>"Par ailleurs / De plus, il convient de noter que…"</p></div></div>
+        <div class="week-row"><div class="week-num"><span>4</span>Conc.</div><div class="week-content"><strong>Concession + réfutation</strong><p>"Certes, certains estiment que… Cependant / Néanmoins…"</p></div></div>
+        <div class="week-row"><div class="week-num"><span>5</span>Fin</div><div class="week-content"><strong>Conclusion</strong><p>"En définitive / En somme, il apparaît que…"</p></div></div>
+      </div>
+    </div>
+    <textarea id="t3-area" placeholder="Rédigez votre texte argumentatif ici... (250 mots minimum)" style="min-height:220px;"></textarea>
+    <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1rem;align-items:center;">
+      <button class="btn btn-gold" onclick="countW('t3-area','t3-cnt')">Compter les mots</button>
+      <span id="t3-cnt" style="font-size:0.88rem;font-family:'JetBrains Mono',monospace;font-weight:700;"></span>
+      <button class="btn btn-ghost" onclick="toggleModel('m-t3')">Voir modèle C1</button>
+    </div>
+    <div id="m-t3" style="display:none;" class="card card-accent-green">
+      <div class="label green">Modèle C1 (275 mots)</div>
+      <p style="font-size:0.9rem;line-height:1.85;">La généralisation du télétravail, amorcée par la crise sanitaire de 2020, a profondément reconfiguré les pratiques professionnelles. Si certains y voient une révolution irréversible, d'autres restent sceptiques quant à sa viabilité à long terme. Il convient d'examiner cette question avec nuance.<br><br>
+      <span class="highlight">D'une part</span>, le télétravail présente des avantages indéniables. Il offre une flexibilité accrue aux employés, permettant de concilier plus aisément vie professionnelle et vie personnelle. <span class="highlight">Par ailleurs</span>, il contribue à réduire les déplacements, ce qui génère une empreinte carbone moindre. Des études menées au Canada indiquent que les salariés hybrides affichent une productivité supérieure de 13 %.<br><br>
+      <span class="highlight">Cependant</span>, cette modalité n'est pas exempte de limites. L'isolement social qu'elle engendre peut nuire au sentiment d'appartenance et freiner la transmission informelle des savoirs. Certains secteurs ne sauraient fonctionner à distance. Il serait donc réducteur d'ériger le télétravail en modèle universel.<br><br>
+      <span class="highlight">En définitive</span>, loin d'être une panacée, le télétravail constitue un outil parmi d'autres dans la redéfinition du travail contemporain. Son succès repose sur une politique d'entreprise claire et un encadrement managérial adapté.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ QUIZ ══════════════════ -->
+<div id="quiz" class="panel">
+  <div class="sec-hd">
+    <div class="sec-icon red">🎯</div>
+    <div>
+      <div class="sec-title">Quiz d'Entraînement</div>
+      <div class="sec-sub">Testez vos connaissances · Conjugaison · Grammaire · Vocabulaire</div>
+    </div>
+  </div>
+  <div id="quiz-container"></div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:1rem;">
+    <button class="btn btn-red" onclick="buildQuiz()">🔀 Nouveau Quiz</button>
+  </div>
+</div>
+
+<!-- ══════════════════ RESSOURCES ══════════════════ -->
+<div id="ressources" class="panel">
+  <div class="sec-hd">
+    <div class="sec-icon blue">🔗</div>
+    <div>
+      <div class="sec-title">Ressources Officielles</div>
+      <div class="sec-sub">Livres recommandés · Sites · Apps · Prononciation · Traduction</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1.5rem;">
+    <div class="label gold">📚 Livres Officiels — utilisés par les professeurs TCF</div>
+    <div style="display:grid;gap:0.75rem;margin-top:0.75rem;">
+      <div class="book-card">
+        <div class="book-cover" style="background:linear-gradient(135deg,#1A3A5C,#2E6EA6);">TCF</div>
+        <div>
+          <div style="font-weight:700;margin-bottom:0.25rem;">Réussir le TCF — CLE International</div>
+          <div style="font-size:0.82rem;color:var(--text-mid);line-height:1.6;">Le livre officiel de préparation. Couvre tous les 4 modules avec des exercices corrigés. <strong style="color:var(--gold);">Priorité absolue.</strong> Cherchez: "Réussir le TCF Canada CLE International" sur Amazon.ca</div>
+          <span style="display:inline-block;background:var(--red-dim);color:var(--red);padding:0.15rem 0.5rem;border-radius:4px;font-size:0.7rem;font-weight:700;margin-top:0.5rem;">OFFICIEL TCF</span>
+        </div>
+      </div>
+      <div class="book-card">
+        <div class="book-cover" style="background:linear-gradient(135deg,#2D4A1A,#4A7A2A);">Grév</div>
+        <div>
+          <div style="font-weight:700;margin-bottom:0.25rem;">Le Grévisse de l'étudiant — Hachette</div>
+          <div style="font-size:0.82rem;color:var(--text-mid);line-height:1.6;">La référence grammaticale française par excellence. Expliqueé simplement. Pour B2 → C1. Cherchez: "Grévisse de l'étudiant grammaire" sur Amazon.ca</div>
+          <span style="display:inline-block;background:var(--green-dim);color:var(--green);padding:0.15rem 0.5rem;border-radius:4px;font-size:0.7rem;font-weight:700;margin-top:0.5rem;">GRAMMAIRE B2-C1</span>
+        </div>
+      </div>
+      <div class="book-card">
+        <div class="book-cover" style="background:linear-gradient(135deg,#3A1A1A,#7A2A2A);">Voc</div>
+        <div>
+          <div style="font-weight:700;margin-bottom:0.25rem;">Vocabulaire Progressif du Français — CLE International</div>
+          <div style="font-size:0.82rem;color:var(--text-mid);line-height:1.6;">3 niveaux : intermédiaire, avancé, perfectionnement. Choisissez selon votre niveau. Exercices pratiques par thèmes. Cherchez: "Vocabulaire Progressif Français niveau avancé"</div>
+          <span style="display:inline-block;background:var(--blue-dim);color:var(--blue);padding:0.15rem 0.5rem;border-radius:4px;font-size:0.7rem;font-weight:700;margin-top:0.5rem;">VOCABULAIRE B1-C1</span>
+        </div>
+      </div>
+      <div class="book-card">
+        <div class="book-cover" style="background:linear-gradient(135deg,#1A1A3A,#2A2A7A);">Oral</div>
+        <div>
+          <div style="font-weight:700;margin-bottom:0.25rem;">Production Orale — Hachette FLE</div>
+          <div style="font-size:0.82rem;color:var(--text-mid);line-height:1.6;">Spécifiquement conçu pour l'expression orale. Niveaux B1-B2 et B2-C1. Inclut des dialogues, des jeux de rôle, des exercices d'argumentation.</div>
+          <span style="display:inline-block;background:var(--gold-dim);color:var(--gold);padding:0.15rem 0.5rem;border-radius:4px;font-size:0.7rem;font-weight:700;margin-top:0.5rem;">ORAL B1-C1</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1.5rem;">
+    <div class="label blue">🌐 Sites Web Essentiels</div>
+    <div style="display:grid;gap:0.75rem;margin-top:0.75rem;">
+      <a href="https://www.deepl.com" target="_blank" class="resource-card">
+        <div class="resource-icon" style="background:rgba(74,158,255,0.15);">🔤</div>
+        <div>
+          <div class="resource-title">DeepL Translator — deepl.com</div>
+          <div class="resource-desc">Meilleur traducteur IA au monde. Bien supérieur à Google Translate. Traduit des phrases entières avec contexte. Gratuit.</div>
+          <span class="resource-tag" style="background:var(--blue-dim);color:var(--blue);">TRADUCTION A1-C2</span>
+        </div>
+      </a>
+      <a href="https://www.wordreference.com" target="_blank" class="resource-card">
+        <div class="resource-icon" style="background:rgba(240,180,41,0.15);">📖</div>
+        <div>
+          <div class="resource-title">WordReference — wordreference.com</div>
+          <div class="resource-desc">Dictionnaire bilingue + forum. Écoutez la prononciation de chaque mot. Trouvez les conjugaisons. Exemples en contexte.</div>
+          <span class="resource-tag" style="background:var(--gold-dim);color:var(--gold);">DICTIONNAIRE + AUDIO</span>
+        </div>
+      </a>
+      <a href="https://conjugaison.bescherelle.com" target="_blank" class="resource-card">
+        <div class="resource-icon" style="background:rgba(61,214,140,0.15);">📐</div>
+        <div>
+          <div class="resource-title">Bescherelle — conjugaison.bescherelle.com</div>
+          <div class="resource-desc">LA référence des conjugaisons françaises depuis 1843. Tapez n'importe quel verbe et obtenez toutes ses conjugaisons à tous les temps.</div>
+          <span class="resource-tag" style="background:var(--green-dim);color:var(--green);">CONJUGAISON COMPLÈTE</span>
+        </div>
+      </a>
+      <a href="https://tv5monde.com/apprendre" target="_blank" class="resource-card">
+        <div class="resource-icon" style="background:rgba(185,127,255,0.15);">📺</div>
+        <div>
+          <div class="resource-title">TV5Monde — tv5monde.com/apprendre</div>
+          <div class="resource-desc">Vidéos réelles avec transcriptions. Exercices intégrés. Parfait pour l'écoute. Gratuit, tous niveaux. Regardez 15 minutes par jour.</div>
+          <span class="resource-tag" style="background:var(--purple-dim);color:var(--purple);">COMPRÉHENSION ORALE</span>
+        </div>
+      </a>
+      <a href="https://www.rfi.fr/fr/podcasts/journal-en-francais-facile" target="_blank" class="resource-card">
+        <div class="resource-icon" style="background:rgba(232,70,74,0.15);">🎙️</div>
+        <div>
+          <div class="resource-title">RFI — Journal en Français Facile</div>
+          <div class="resource-desc">Actualités en français simplifié. 10 minutes par jour. Transcriptions disponibles. Accent neutre et clair. Idéal pour B1-B2.</div>
+          <span class="resource-tag" style="background:var(--red-dim);color:var(--red);">PODCAST QUOTIDIEN</span>
+        </div>
+      </a>
+      <a href="https://forvo.com/languages/fr/" target="_blank" class="resource-card">
+        <div class="resource-icon" style="background:rgba(240,180,41,0.15);">🔊</div>
+        <div>
+          <div class="resource-title">Forvo — forvo.com</div>
+          <div class="resource-desc">Prononciation de millions de mots par des locuteurs natifs. Cherchez un mot, écoutez comment des Français, Québécois, Belges le prononcent.</div>
+          <span class="resource-tag" style="background:var(--gold-dim);color:var(--gold);">PRONONCIATION NATIVE</span>
+        </div>
+      </a>
+      <a href="https://www.france.tv/france-info" target="_blank" class="resource-card">
+        <div class="resource-icon" style="background:rgba(74,158,255,0.15);">📡</div>
+        <div>
+          <div class="resource-title">Franceinfo TV — france.tv/france-info</div>
+          <div class="resource-desc">Chaîne d'information en continu. Regardez les reportages et émissions. Bon pour l'oreille C1. Accès libre depuis le Canada.</div>
+          <span class="resource-tag" style="background:var(--blue-dim);color:var(--blue);">ÉCOUTE C1</span>
+        </div>
+      </a>
+      <a href="https://ielts.cambridgeenglish.org" target="_blank" class="resource-card" style="opacity:0.6">
+        <div class="resource-icon" style="background:rgba(74,158,255,0.1);">🎯</div>
+        <div>
+          <div class="resource-title">Site Officiel TCF — ciep.fr/tcf-canada</div>
+          <div class="resource-desc">Inscription, dates d'examen, exemples officiels de questions. Consultez régulièrement pour les mises à jour septembre 2025.</div>
+          <span class="resource-tag" style="background:var(--red-dim);color:var(--red);">OFFICIEL</span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1.5rem;">
+    <div class="label green">📱 Applications Mobile</div>
+    <div class="grid-2" style="margin-top:0.75rem;gap:0.75rem;">
+      <div class="card-sm card-accent-green">
+        <div style="font-weight:700;margin-bottom:0.3rem;">🃏 Anki</div>
+        <div style="font-size:0.82rem;color:var(--text-mid);">Flashcards intelligentes (répétition espacée). Téléchargez des decks TCF gratuits. <strong>30 cartes par jour = 1000+ mots en 6 mois.</strong> iOS + Android, gratuit.</div>
+      </div>
+      <div class="card-sm card-accent-blue">
+        <div style="font-weight:700;margin-bottom:0.3rem;">🦉 Duolingo</div>
+        <div style="font-size:0.82rem;color:var(--text-mid);">Bon pour A1-B1. Gamifié et facile à adopter. <strong>Limité pour B2+</strong> — utilisez-le pour maintenir la régularité mais complétez avec autre chose.</div>
+      </div>
+      <div class="card-sm card-accent-gold">
+        <div style="font-weight:700;margin-bottom:0.3rem;">👩‍🏫 iTalki</div>
+        <div style="font-size:0.82rem;color:var(--text-mid);">Trouvez un professeur ou partenaire de conversation natif. Pratiquez le jeu de rôle TCF avec un vrai francophone. Très recommandé pour B2+.</div>
+      </div>
+      <div class="card-sm card-accent-purple">
+        <div style="font-weight:700;margin-bottom:0.3rem;">📖 Readlang</div>
+        <div style="font-size:0.82rem;color:var(--text-mid);">Lisez des textes français authentiques. Cliquez sur un mot pour la traduction instantanée. Construit automatiquement vos flashcards. B2-C1.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label red">🔊 Comment pratiquer la prononciation — méthode étape par étape</div>
+    <div style="display:grid;gap:0.5rem;margin-top:0.75rem;">
+      <div class="week-row"><div class="week-num"><span>1</span></div><div class="week-content"><strong>Écoutez d'abord</strong><p>Allez sur forvo.com ou wordreference.com. Écoutez le mot 3 fois.</p></div></div>
+      <div class="week-row"><div class="week-num"><span>2</span></div><div class="week-content"><strong>Répétez à voix haute</strong><p>Enregistrez-vous sur votre téléphone. Comparez avec l'original.</p></div></div>
+      <div class="week-row"><div class="week-num"><span>3</span></div><div class="week-content"><strong>Shadowing</strong><p>Regardez TV5Monde. Répétez EXACTEMENT ce que vous entendez, en même temps que le locuteur. 10 minutes par jour.</p></div></div>
+      <div class="week-row"><div class="week-num"><span>4</span></div><div class="week-content"><strong>Points clés québécois vs français</strong><p>Au Québec : "tu" se prononce "tsee", "di" → "dzi". L'examen TCF accepte les deux accents.</p></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ PLAN ══════════════════ -->
+<div id="plan" class="panel">
+  <div class="sec-hd">
+    <div class="sec-icon red">📅</div>
+    <div>
+      <div class="sec-title">Mon Plan de Préparation</div>
+      <div class="sec-sub">4 à 6 mois · De A1 à C1 · Objectif : Septembre 2025</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1.5rem;">
+    <div class="label gold">📅 Calendrier de progression — 6 mois</div>
+    <div style="display:grid;gap:0.5rem;margin-top:0.75rem;">
+      <div class="week-row"><div class="week-num">Mars<span>1</span></div><div class="week-content"><strong>Fondations A1-A2 — Présent + avoir/être + articles</strong><p>10 verbes essentiels au présent. Chiffres, alphabet, présentations de base. Duolingo + Anki quotidien (30 min).</p></div></div>
+      <div class="week-row"><div class="week-num">Avril<span>2</span></div><div class="week-content"><strong>Construction A2-B1 — Passé composé + imparfait</strong><p>Racontez votre vie passée. 50 mots de vocabulaire par thème. TV5Monde 15 min/jour. Première présentation orale.</p></div></div>
+      <div class="week-row"><div class="week-num">Mai<span>3</span></div><div class="week-content"><strong>Accélération B1 — Futur + conditionnel + connecteurs</strong><p>Parlez de l'avenir. Apprenez 20 connecteurs. Commencez les textes argumentatifs courts (150 mots). Jeux de rôle simples.</p></div></div>
+      <div class="week-row"><div class="week-num">Juin<span>4</span></div><div class="week-content"><strong>B2 — Textes complexes + oral structuré</strong><p>Lisez des articles de journaux. Textes argumentatifs 200+ mots. Jeux de rôle complets (12 questions). Grévisse de l'étudiant.</p></div></div>
+      <div class="week-row"><div class="week-num">Juil.<span>5</span></div><div class="week-content"><strong>B2 fort — Simulation + subjonctif + expressions C1</strong><p>2 examens blancs complets par semaine. Enregistrez-vous. Subjonctif + structures C1. iTalki : 2 sessions par semaine.</p></div></div>
+      <div class="week-row"><div class="week-num">Août<span>6</span></div><div class="week-content"><strong>C1 — Polissage final + stratégie examen</strong><p>Corrigez les erreurs récurrentes. Mémorisez 10 formules C1. Simulation finale chronométrée. REPOS 48h avant l'examen.</p></div></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1.5rem;">
+    <div class="label blue">📋 Routine quotidienne recommandée (60 min)</div>
+    <div style="display:grid;gap:0.4rem;margin-top:0.75rem;">
+      <div class="card-sm card-accent-blue"><strong>🌅 Matin (10 min)</strong> — Anki flashcards. 20-30 cartes. Répétez à voix haute.</div>
+      <div class="card-sm card-accent-gold"><strong>🕐 Midi (15 min)</strong> — TV5Monde ou RFI. Écoute active + transcription.</div>
+      <div class="card-sm card-accent-red"><strong>🌆 Soir (20 min)</strong> — Conjugaison ou grammaire. Faites 1 exercice de ce guide.</div>
+      <div class="card-sm card-accent-green"><strong>🌙 Nuit (15 min)</strong> — Oral. Enregistrez votre présentation ou faites un jeu de rôle.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label gold">✅ Ma checklist de préparation finale</div>
+    <ul class="checklist" id="final-ck">
+      <li><div class="ck" onclick="toggleCk(this)"></div>J'ai le livre "Réussir le TCF Canada" (CLE International)</li>
+      <li><div class="ck" onclick="toggleCk(this)"></div>J'ai installé Anki avec des decks TCF</li>
+      <li><div class="ck" onclick="toggleCk(this)"></div>Je m'entraîne à la Tâche 1 (présentation) chaque semaine</li>
+      <li><div class="ck" onclick="toggleCk(this)"></div>Je connais les 5 formes de questions pour la Tâche 2</li>
+      <li><div class="ck" onclick="toggleCk(this)"></div>Je maîtrise : présent, passé composé, imparfait, futur, conditionnel</li>
+      <li><div class="ck" onclick="toggleCk(this)"></div>J'utilise 10+ connecteurs logiques dans mes textes</li>
+      <li><div class="ck" onclick="toggleCk(this)"></div>J'ai fait au moins 2 simulations d'examen complet</li>
+      <li><div class="ck" onclick="toggleCk(this)"></div>Je me suis enregistré(e) et j'ai écouté mes erreurs</li>
+      <li><div class="ck" onclick="toggleCk(this)"></div>J'ai un partenaire de conversation ou un professeur sur iTalki</li>
+      <li><div class="ck" onclick="toggleCk(this)"></div>J'ai préparé 5 sujets d'opinion différents</li>
+      <li><div class="ck" onclick="toggleCk(this)"></div>Je sais écrire 250 mots argumentatifs en 35 minutes</li>
+      <li><div class="ck" onclick="toggleCk(this)"></div>Je connais les phrases de récupération si je bloque</li>
+    </ul>
+  </div>
+</div>
+
+</main>
+
+<script>
+// ═══════════════════════════
+// DATA
+// ═══════════════════════════
+
+const verbData = {
+  present: {
+    etre: { name:'être (to be)', rows:[
+      ['je','suis','I am'],['tu','es','you are'],['il/elle','est','he/she is'],
+      ['nous','sommes','we are'],['vous','êtes','you are (formal)'],['ils/elles','sont','they are']
+    ]},
+    avoir: { name:'avoir (to have)', rows:[
+      ['je','ai','I have'],['tu','as','you have'],['il/elle','a','he/she has'],
+      ['nous','avons','we have'],['vous','avez','you have'],['ils/elles','ont','they have']
+    ]},
+    aller: { name:'aller (to go)', rows:[
+      ['je','vais','I go'],['tu','vas','you go'],['il/elle','va','he/she goes'],
+      ['nous','allons','we go'],['vous','allez','you go'],['ils/elles','vont','they go']
+    ]},
+    faire: { name:'faire (to do/make)', rows:[
+      ['je','fais','I do'],['tu','fais','you do'],['il/elle','fait','he/she does'],
+      ['nous','faisons','we do'],['vous','faites','you do'],['ils/elles','font','they do']
+    ]},
+    vouloir: { name:'vouloir (to want)', rows:[
+      ['je','veux','I want'],['tu','veux','you want'],['il/elle','veut','he/she wants'],
+      ['nous','voulons','we want'],['vous','voulez','you want'],['ils/elles','veulent','they want']
+    ]},
+    pouvoir: { name:'pouvoir (can / to be able)', rows:[
+      ['je','peux','I can'],['tu','peux','you can'],['il/elle','peut','he/she can'],
+      ['nous','pouvons','we can'],['vous','pouvez','you can'],['ils/elles','peuvent','they can']
+    ]},
+    parler: { name:'parler – verbe régulier en -ER', rows:[
+      ['je','parle','I speak'],['tu','parles','you speak'],['il/elle','parle','he/she speaks'],
+      ['nous','parlons','we speak'],['vous','parlez','you speak'],['ils/elles','parlent','they speak']
+    ]},
+    finir: { name:'finir – verbe régulier en -IR', rows:[
+      ['je','finis','I finish'],['tu','finis','you finish'],['il/elle','finit','he/she finishes'],
+      ['nous','finissons','we finish'],['vous','finissez','you finish'],['ils/elles','finissent','they finish']
+    ]}
+  }
+};
+
+const themeVocab = [
+  { theme:'🏠 Logement & Location', words:[
+    {fr:'un logement',en:'accommodation/housing'},{fr:'louer',en:'to rent'},
+    {fr:'le loyer',en:'rent (payment)'},{fr:'les charges',en:'utilities included'},
+    {fr:'une caution',en:'security deposit'},{fr:'un bail',en:'lease agreement'},
+    {fr:'une chambre',en:'bedroom'},{fr:'le stationnement',en:'parking'},
+    {fr:'les transports en commun',en:'public transit'},{fr:'à proximité de',en:'near / close to'}
+  ]},
+  { theme:'💼 Travail & Carrière', words:[
+    {fr:'un poste',en:'a position/job'},{fr:'postuler',en:'to apply for a job'},
+    {fr:'un entretien',en:'an interview'},{fr:'les compétences',en:'skills'},
+    {fr:'la formation',en:'training / education'},{fr:'un collègue',en:'a colleague'},
+    {fr:'le salaire',en:'salary'},{fr:'évoluer',en:'to grow / to progress'},
+    {fr:'à temps plein',en:'full-time'},{fr:'un contrat à durée indéterminée',en:'permanent contract'}
+  ]},
+  { theme:'🏥 Santé & Médecin', words:[
+    {fr:'un rendez-vous',en:'an appointment'},{fr:'une ordonnance',en:'a prescription'},
+    {fr:'être fatigué(e)',en:'to be tired'},{fr:'avoir mal à',en:'to have pain in'},
+    {fr:'les symptômes',en:'symptoms'},{fr:'un médicament',en:'medication'},
+    {fr:'une assurance maladie',en:'health insurance'},{fr:'le dossier médical',en:'medical file'}
+  ]},
+  { theme:'🏦 Banque & Services', words:[
+    {fr:'ouvrir un compte',en:'to open an account'},{fr:'un virement',en:'a bank transfer'},
+    {fr:'un prêt',en:'a loan'},{fr:'les frais',en:'fees / charges'},
+    {fr:'un relevé de compte',en:'account statement'},{fr:'une carte de crédit',en:'credit card'},
+    {fr:'le taux d\'intérêt',en:'interest rate'},{fr:'économiser',en:'to save money'}
+  ]},
+  { theme:'✈️ Immigration & Intégration', words:[
+    {fr:'un permis de travail',en:'work permit'},{fr:'la résidence permanente',en:'permanent residency'},
+    {fr:'s\'intégrer',en:'to integrate'},{fr:'une demande de visa',en:'visa application'},
+    {fr:'les démarches administratives',en:'administrative procedures'},{fr:'un certificat de sélection',en:'selection certificate'},
+    {fr:'la langue officielle',en:'official language'},{fr:'le marché de l\'emploi',en:'job market'}
+  ]}
+];
+
+const photoVocab = [
+  { emoji:'🏙️', scene:'Une ville canadienne', vocab:[
+    {fr:'un gratte-ciel',en:'a skyscraper'},{fr:'une rue commerçante',en:'a shopping street'},
+    {fr:'les feux de circulation',en:'traffic lights'},{fr:'un piéton',en:'a pedestrian'},
+    {fr:'la circulation',en:'traffic'},{fr:'un quartier résidentiel',en:'a residential neighborhood'}
+  ], sentence:'C\'est une grande ville animée. Il y a beaucoup de gratte-ciels et la circulation est dense aux heures de pointe.'},
+  { emoji:'🏫', scene:'Une université', vocab:[
+    {fr:'un amphithéâtre',en:'a lecture hall'},{fr:'une bibliothèque',en:'a library'},
+    {fr:'s\'inscrire',en:'to enroll'},{fr:'un diplôme',en:'a degree/diploma'},
+    {fr:'la bourse d\'études',en:'scholarship'},{fr:'une formation',en:'a program / training'}
+  ], sentence:'Je me suis inscrit(e) à l\'université afin d\'obtenir un diplôme reconnu au Canada.'},
+  { emoji:'🍁', scene:'Nature canadienne', vocab:[
+    {fr:'une forêt',en:'a forest'},{fr:'un lac',en:'a lake'},
+    {fr:'la neige',en:'snow'},{fr:'le froid',en:'the cold'},
+    {fr:'le printemps',en:'spring'},{fr:'la nature sauvage',en:'wilderness'}
+  ], sentence:'Le Canada est connu pour ses paysages magnifiques, notamment ses forêts et ses lacs cristallins.'},
+  { emoji:'🛒', scene:'Un supermarché', vocab:[
+    {fr:'une caisse',en:'a checkout / cash register'},{fr:'un chariot',en:'a shopping cart'},
+    {fr:'les produits frais',en:'fresh produce'},{fr:'une promotion',en:'a sale / promotion'},
+    {fr:'payer par carte',en:'to pay by card'},{fr:'un reçu',en:'a receipt'}
+  ], sentence:'Je fais mes courses le samedi. Je préfère acheter des produits frais et locaux.'}
+];
+
+const quizQuestions = [
+  { q:'Complétez : "Hier, je _____ (manger) au restaurant."', opts:['mange','mangeais','ai mangé','mangerai'], correct:2, explain:'Passé composé (avoir + participe passé) pour une action terminée hier.', en:'Yesterday = completed action = passé composé.' },
+  { q:'Quelle préposition utilise-t-on avec "France" ?', opts:['au','à','en','dans'], correct:2, explain:'"En" s\'utilise avec les pays féminins. France est féminin.', en:'Feminine countries use "en". France is feminine.' },
+  { q:'Choisissez le bon connecteur : "Il travaille beaucoup. _____, il est fatigué."', opts:['Puisque','Cependant','D\'ailleurs','Afin de'], correct:1, explain:'"Cependant" exprime une opposition / un contraste. (However)', en:'"Cependant" = However. It introduces a contrasting idea.' },
+  { q:'Complétez : "Avant, je _____ (habiter) en Algérie."', opts:['ai habité','habite','habitais','habiterai'], correct:2, explain:'Imparfait pour une habitude ou situation passée. "Avant" confirme ce choix.', en:'"Avant" (before) + routine = imparfait.' },
+  { q:'Niveau C1 : "Il est essentiel que tu _____ (être) à l\'heure."', opts:['est','sera','sois','étais'], correct:2, explain:'Subjonctif après "il est essentiel que". Forme : "sois" (que je sois, que tu sois…)', en:'Subjunctive after "il est essentiel que". "Sois" = subjunctive of être.' },
+  { q:'Comment dit-on "Would you be able to help me?" en français formel ?', opts:['Tu peux m\'aider ?','Pouvez-vous m\'aider ?','Pourriez-vous m\'aider ?','Est-ce que tu m\'aides ?'], correct:2, explain:'"Pourriez-vous" = conditionnel de politesse. C\'est le registre formel requis à l\'examen.', en:'"Pourriez-vous" is the formal/polite conditional = Would you be able to…' },
+  { q:'Quel article utilise-t-on ? "Je ne mange pas _____ pain."', opts:['du','le','de','des'], correct:2, explain:'Après une négation, du/de la/des → "de". Je ne mange pas DE pain.', en:'After negation: du/de la/des all become "de".' },
+  { q:'Complétez : "Dans cinq ans, j\'_____ (avoir) ma résidence permanente."', opts:['ai','avais','aurai','aurais'], correct:2, explain:'Futur simple pour un plan concret dans le futur. "Dans cinq ans" = futur.', en:'"Dans cinq ans" (in five years) = future simple.' },
+];
+
+const opinionTopics = [
+  {theme:'Le télétravail', q:'Le télétravail est-il l\'avenir du travail ?'},
+  {theme:'L\'immigration', q:'Quels sont les principaux défis de l\'intégration au Canada ?'},
+  {theme:'L\'éducation', q:'Un diplôme universitaire est-il indispensable pour réussir ?'},
+  {theme:'L\'environnement', q:'Que peut faire chaque individu contre le changement climatique ?'},
+  {theme:'La technologie', q:'Les réseaux sociaux nuisent-ils aux relations humaines ?'},
+  {theme:'Le logement', q:'Comment résoudre la crise du logement dans les grandes villes ?'},
+];
+
+// ═══════════════════════════
+// PANEL NAV
+// ═══════════════════════════
+const panelOrder = ['home','conjugaison','grammaire','vocabulaire','oral','ecrit','quiz','ressources','plan'];
+
+function showPanel(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('nav button').forEach((b,i) => {
+    b.classList.toggle('active', panelOrder[i] === id);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function switchSub(group, targetId, btn) {
+  document.querySelectorAll(`[data-group="${group}"]`).forEach(p => p.classList.remove('active'));
+  document.getElementById(targetId).classList.add('active');
+  btn.closest('.sub-tabs').querySelectorAll('.sub-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ═══════════════════════════
+// VERB TABLE
+// ═══════════════════════════
+function showVerb(tense, verb, btn) {
+  const data = verbData[tense][verb];
+  const el = document.getElementById(`${tense}-table`);
+  el.innerHTML = `
+    <div class="card">
+      <div class="label mid" style="margin-bottom:0.75rem;">${data.name}</div>
+      <table class="conj-table">
+        <thead><tr><th>Pronom</th><th>Forme</th><th>English</th></tr></thead>
+        <tbody>
+          ${data.rows.map(r=>`
+            <tr>
+              <td class="pronoun">${r[0]}</td>
+              <td class="form highlight">${r[1]}</td>
+              <td class="translation">${r[2]}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+      <div class="tip" style="margin-top:1rem;margin-bottom:0;">
+        <strong>🔊 Écouter :</strong> 
+        <a href="https://forvo.com/word/${encodeURIComponent(data.rows[0][1])}/#fr" target="_blank" style="color:var(--blue);">Forvo – prononciation</a> · 
+        <a href="https://conjugaison.bescherelle.com/#${verb}" target="_blank" style="color:var(--blue);">Bescherelle – toutes les formes</a>
+      </div>
+    </div>
+  `;
+  document.querySelectorAll(`#${tense}-verb-tabs .verb-tab`).forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ═══════════════════════════
+// TIMERS
+// ═══════════════════════════
+const timers = {};
+function startT(id, secs) {
+  if(timers[id]) clearInterval(timers[id]);
+  let rem = secs;
+  const el = document.getElementById(id);
+  el.classList.remove('warn','danger');
+  timers[id] = setInterval(() => {
+    rem--;
+    const m = Math.floor(Math.abs(rem)/60), s = Math.abs(rem)%60;
+    el.textContent = `${rem<0?'-':''}${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    el.className = 'timer';
+    if(rem<=30&&rem>0) el.classList.add('warn');
+    if(rem<=0) el.classList.add('danger');
+  },1000);
+}
+function resetT(id,secs) {
+  if(timers[id]) clearInterval(timers[id]);
+  const m=Math.floor(secs/60),s=secs%60;
+  const el=document.getElementById(id);
+  el.className='timer';
+  el.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+
+// ═══════════════════════════
+// UTILS
+// ═══════════════════════════
+function toggleCk(el) {
+  el.classList.toggle('on');
+  el.textContent = el.classList.contains('on') ? '✓' : '';
+}
+function toggleModel(id) {
+  const el=document.getElementById(id);
+  el.style.display = el.style.display==='none'?'block':'none';
+}
+function countW(tid, cid) {
+  const txt = document.getElementById(tid).value.trim();
+  const wc = txt ? txt.split(/\s+/).length : 0;
+  const el = document.getElementById(cid);
+  el.textContent = `${wc} mot${wc>1?'s':''}`;
+  if(tid==='t3-area') {
+    el.style.color = wc>=250?'#3DD68C':wc>=150?'#F0B429':'#E8464A';
+  }
+}
+
+// ═══════════════════════════
+// QUIZ
+// ═══════════════════════════
+let quizState = {};
+function buildQuiz() {
+  quizState = {};
+  const shuffled = [...quizQuestions].sort(()=>Math.random()-0.5).slice(0,6);
+  const el = document.getElementById('quiz-container');
+  el.innerHTML = shuffled.map((q,i)=>`
+    <div class="quiz-box">
+      <div class="q-meta">
+        <span class="q-num">Question ${i+1} / ${shuffled.length}</span>
+        <span class="badge b2">TCF</span>
+      </div>
+      <div style="font-size:0.97rem;font-weight:600;margin-bottom:1rem;line-height:1.5;">${q.q}</div>
+      <div class="opts" id="opts-${i}">
+        ${q.opts.map((o,j)=>`
+          <button class="opt" onclick="selectOpt(${i},${j},${q.correct},'${q.explain.replace(/'/g,"\\'")}','${q.en.replace(/'/g,"\\'")}')">
+            <span class="opt-letter">${String.fromCharCode(65+j)}</span>${o}
+          </button>
+        `).join('')}
+      </div>
+      <div class="explain" id="exp-${i}">
+        <strong>Explication</strong>
+        <p>${q.explain}</p>
+        <p class="en">${q.en}</p>
+      </div>
+    </div>
+  `).join('');
+}
+
+function selectOpt(qi, sel, correct, explain, en) {
+  if(quizState[qi]!==undefined) return;
+  quizState[qi] = sel;
+  const opts = document.querySelectorAll(`#opts-${qi} .opt`);
+  opts.forEach((b,j) => {
+    b.style.pointerEvents='none';
+    if(j===correct) b.classList.add('correct');
+    if(j===sel&&sel!==correct) b.classList.add('wrong');
+  });
+  const exp = document.getElementById(`exp-${qi}`);
+  exp.classList.add('show');
+}
+
+// ═══════════════════════════
+// THEME VOCAB
+// ═══════════════════════════
+function buildThemeVocab() {
+  const el = document.getElementById('theme-vocab-container');
+  el.innerHTML = themeVocab.map(t=>`
+    <div class="card" style="margin-bottom:1rem;">
+      <div class="label gold">${t.theme}</div>
+      <div class="vocab-chips" style="margin-top:0.75rem;">
+        ${t.words.map(w=>`
+          <div class="vocab-chip">
+            <strong>${w.fr}</strong><br>
+            <span>${w.en}</span>
+          </div>
+        `).join('')}
+      </div>
+      <div class="tip" style="margin-top:0.75rem;margin-bottom:0;font-size:0.82rem;">
+        <strong>🔊</strong> Cherchez ces mots sur <a href="https://forvo.com/languages/fr/" target="_blank" style="color:var(--blue);">Forvo</a> pour entendre la prononciation. 
+        Traduisez avec <a href="https://www.deepl.com" target="_blank" style="color:var(--blue);">DeepL</a>.
+      </div>
+    </div>
+  `).join('');
+}
+
+function buildPhotoVocab() {
+  const el = document.getElementById('photo-vocab-container');
+  el.innerHTML = photoVocab.map(p=>`
+    <div class="photo-exercise">
+      <div class="photo-top">
+        <span style="font-size:5rem;">${p.emoji}</span>
+        <div>
+          <div style="font-weight:700;font-size:1rem;margin-bottom:0.25rem;">${p.scene}</div>
+          <div style="font-size:0.82rem;color:var(--text-mid);">Décrivez cette image à voix haute. Puis lisez le vocabulaire.</div>
+          <a href="https://www.google.fr/search?q=${encodeURIComponent(p.scene)}&tbm=isch" target="_blank" style="color:var(--blue);font-size:0.78rem;margin-top:0.4rem;display:inline-block;">🔍 Voir des vraies photos →</a>
+        </div>
+      </div>
+      <div class="photo-body">
+        <div class="label mid">Vocabulaire de cette image</div>
+        <div class="vocab-chips" style="margin:0.5rem 0 0.75rem;">
+          ${p.vocab.map(w=>`<div class="vocab-chip"><strong>${w.fr}</strong><br><span>${w.en}</span></div>`).join('')}
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:7px;padding:0.9rem 1.1rem;font-size:0.9rem;line-height:1.7;">
+          <strong style="color:var(--gold);font-size:0.75rem;text-transform:uppercase;letter-spacing:1px;">Phrase modèle B2</strong><br>
+          ${p.sentence}
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function buildOpinionT3() {
+  const el = document.getElementById('opinion-t3-container');
+  el.innerHTML = opinionTopics.map((t,i)=>`
+    <div class="card" style="margin-bottom:0.75rem;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;">
+        <div>
+          <div class="label gold">${t.theme}</div>
+          <div style="font-size:0.95rem;font-weight:600;margin-top:0.25rem;">${t.q}</div>
+        </div>
+        <button class="btn btn-ghost" onclick="toggleModel('op-${i}')" style="flex-shrink:0;">Structure</button>
+      </div>
+      <div id="op-${i}" style="display:none;margin-top:1rem;" class="card-sm card-accent-gold">
+        <div style="font-size:0.85rem;line-height:1.8;">
+          <strong style="color:var(--gold);">Intro :</strong> Reformulez + position<br>
+          <strong style="color:var(--gold);">D'une part :</strong> Argument 1 + exemple<br>
+          <strong style="color:var(--gold);">Par ailleurs :</strong> Argument 2 + exemple<br>
+          <strong style="color:var(--gold);">Certes… Cependant :</strong> Concession + réfutation<br>
+          <strong style="color:var(--gold);">En définitive :</strong> Conclusion
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ═══════════════════════════
+// COUNTDOWN
+// ═══════════════════════════
+function updateCountdown() {
+  const target = new Date('2025-09-01');
+  const now = new Date();
+  const diff = target - now;
+  if(diff<=0) { document.getElementById('countdown-display').textContent='Examen passé !'; return; }
+  const days = Math.floor(diff/(1000*60*60*24));
+  const months = Math.floor(days/30);
+  const remDays = days % 30;
+  document.getElementById('countdown-display').textContent = 
+    `${months > 0 ? months + ' mois ' : ''}${remDays} jours restants`;
+}
+
+// ═══════════════════════════
+// INIT
+// ═══════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  showVerb('present','etre', document.querySelector('#present-verb-tabs .verb-tab'));
+  buildThemeVocab();
+  buildPhotoVocab();
+  buildOpinionT3();
+  buildQuiz();
+  updateCountdown();
+  setInterval(updateCountdown, 60000);
+});
+</script>
+</body>
+</html>
